@@ -1,7 +1,7 @@
 import type { Player } from '../types';
 
 /**
- * 2026 Week 11 offensive rosters as of November 19. Ratings are generated from
+ * 2026 Week 11 offensive rosters as of November 22. Ratings are generated from
  * EA SPORTS Madden NFL 27 Week 10 ratings, the latest official update on this date.
  *
  * Row format:
@@ -80,7 +80,6 @@ const POOLS: Record<string, Row[]> = {
     ['now-hou-mertz', 'Graham Mertz', '2026–', 'Graham Mertz: Florida; 212 pounds, 86 throw power, HOU QB3.', 86, 82, 79, 71, 80, 67, 71],
   ],
   ind: [
-    ['now-ind-djones', 'Daniel Jones', '2025–', 'Danny Dimes got run out of New York and is winning games in blue again.', 87, 86, 85, 84, 87, 73, 82],
     ['now-ind-leonard', 'Riley Leonard', '2025–', 'Ran Notre Dame to a title game on his legs and a lot of nerve.', 89, 80, 83, 77, 88, 73, 73],
     ['now-ind-richardson', 'Anthony Richardson Sr.', '2023–', 'Ran for 200 yards in a game and completed 47 percent in the same month.', 96, 78, 85, 82, 93, 67, 70],
   ],
@@ -165,6 +164,7 @@ const POOLS: Record<string, Row[]> = {
   tb: [
     ['now-tb-jdaniels', 'Jalon Daniels', '2026–', 'Kansas quarterback whose back kept taking whole seasons away from him.', 87, 78, 82, 78, 88, 58, 66],
     ['now-tb-mayfield', 'Baker Mayfield', '2023–', 'Nobody wanted him at all in 2023 and he throws for 4,000 yards a season now.', 95, 84, 91, 85, 87, 82, 85],
+    ['now-tb-rush', 'Cooper Rush', '2026–', 'Cooper Rush: Central Michigan; 224 pounds, 77 throw power, TB QB6.', 77, 67, 70, 59, 70, 55, 62],
     ['now-tb-stick', 'Easton Stick', '2026–', 'Easton Stick: North Dakota St.; 224 pounds, 90 toughness, TB QB3.', 83, 77, 79, 75, 90, 73, 77],
   ],
   ten: [

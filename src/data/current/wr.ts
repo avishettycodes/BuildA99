@@ -1,7 +1,7 @@
 import type { Player } from '../types';
 
 /**
- * 2026 Week 11 offensive rosters as of November 19. Ratings are generated from
+ * 2026 Week 11 offensive rosters as of November 22. Ratings are generated from
  * EA SPORTS Madden NFL 27 Week 10 ratings, the latest official update on this date.
  *
  * Row format:
@@ -15,9 +15,9 @@ const POOLS: Record<string, Row[]> = {
     ['now-ari-jbrooks', 'Jalen Brooks', '2026–', 'Seventh round pick in Dallas who has caught a dozen passes and keeps surviving cuts.', 86, 83, 75, 68, 83, 80, 79],
     ['now-ari-duvernay', 'Devin Duvernay', '2024–', 'Made two Pro Bowls as a returner and cannot get on the field otherwise.', 93, 87, 73, 70, 84, 86, 73],
     ['now-ari-fehoko', 'Simi Fehoko', '2024–', 'Six foot four, runs a 4.4, and has fifteen career catches.', 90, 81, 68, 69, 82, 80, 90],
-    ['now-ari-jones', 'Zay Jones', '2026–', 'Zay Jones: East Carolina; 200 pounds, 78 speed, ARI WR6.', 78, 64, 59, 60, 68, 70, 75],
+    ['now-ari-jones', 'Zay Jones', '2026–', 'Zay Jones: East Carolina; 200 pounds, 84 speed, ARI WR2.', 84, 70, 65, 66, 74, 77, 76],
     ['now-ari-virgil', 'Reggie Virgil', '2025–', 'Came out of Miami of Ohio undrafted and is enormous in a jump ball drill.', 89, 78, 73, 72, 82, 85, 73],
-    ['now-ari-wallace', 'Harrison Wallace III', '2026–', 'Harrison Wallace III: Ole Miss; 192 pounds, 90 speed, ARI WR2.', 90, 78, 69, 69, 83, 83, 70],
+    ['now-ari-wallace', 'Harrison Wallace III', '2026–', 'Harrison Wallace III: Ole Miss; 192 pounds, 90 speed, ARI WR6.', 90, 78, 69, 69, 83, 83, 70],
     ['now-ari-bourne', 'Kendrick Bourne', '2026–', 'Tore a knee in New England and came back catching everything on third down.', 87, 82, 79, 80, 86, 87, 77],
     ['now-ari-weaver', 'Xavier Weaver', '2026–', 'Xavier Weaver: Colorado; 185 pounds, 78 speed, ARI WR6.', 78, 64, 59, 60, 68, 70, 64],
     ['now-ari-wilson', 'Michael Wilson', '2023–', 'Third round pick who blocks like a tight end and catches everything short.', 89, 94, 81, 81, 93, 85, 85],
@@ -164,7 +164,7 @@ const POOLS: Record<string, Row[]> = {
     ['now-lv-benson', 'Malik Benson', '2026–', 'Junior college to Alabama to Florida State, and the speed never changed.', 93, 80, 71, 69, 80, 82, 70],
     ['now-lv-nailor', 'Jalen Nailor', '2026–', 'Signed for real money to be the man who takes the top off a defense.', 90, 87, 79, 75, 84, 82, 69],
     ['now-lv-thompkins', 'Deven Thompkins', '2026–', 'Deven Thompkins: Utah State; 155 pounds, 78 speed, LV WR6.', 78, 64, 59, 60, 68, 70, 45],
-    ['now-lv-', 'Dont\'e Thornton Jr.', '2025–', 'Dont\'e Thornton Jr.: Tennessee; 205 pounds, 96 speed, LV WR2.', 96, 75, 70, 72, 78, 78, 86],
+    ['now-lv-', 'Dont\'e Thornton Jr.', '2025–', 'Dont\'e Thornton Jr.: Tennessee; 205 pounds, 96 speed, LV WR6.', 96, 75, 70, 72, 78, 78, 86],
     ['now-lv-tucker', 'Tre Tucker', '2023–', 'Ran a 4.32 and scored three touchdowns in one afternoon last season.', 95, 87, 82, 74, 82, 86, 59],
     ['now-lv-white', 'Cody White', '2026–', 'Cody White: Michigan St.; 227 pounds, 85 jumping, LV WR6.', 83, 82, 75, 71, 82, 77, 91],
     ['now-lv-dyoung', 'Dareke Young', '2026–', 'Built like a linebacker and he plays almost entirely on special teams.', 90, 78, 67, 62, 82, 82, 89],
@@ -238,11 +238,11 @@ const POOLS: Record<string, Row[]> = {
     ['now-nyj-ocooper', 'Omar Cooper Jr.', '2026–', 'Spent a season at Indiana catching everything Mendoza threw at him.', 93, 82, 80, 78, 85, 89, 76],
     ['now-nyj-mcclain', 'Malik McClain', '2026–', 'Malik McClain: Arizona St.; 195 pounds, 93 jumping, NYJ WR6.', 90, 77, 70, 68, 84, 84, 79],
     ['now-nyj-mitchell', 'Adonai Mitchell', '2026–', 'Ran a 4.34 at 6 foot 2, and the drops have followed him everywhere.', 94, 80, 79, 70, 84, 85, 77],
-    ['now-nyj-shepard', 'Sterling Shepard', '2026–', 'Sterling Shepard: Oklahoma; 194 pounds, 78 speed, NYJ WR6.', 78, 64, 59, 60, 68, 70, 64],
+    ['now-nyj-patrick', 'Tim Patrick', '2026–', 'Missed two entire seasons to his legs and turned up in New York at 32.', 87, 90, 76, 82, 86, 80, 87],
+    ['now-nyj-shepard', 'Sterling Shepard', '2026–', 'Sterling Shepard: Oklahoma; 194 pounds, 82 speed, NYJ WR3.', 82, 68, 63, 64, 72, 75, 65],
     ['now-nyj-iwilliams', 'Isaiah Williams', '2025–', 'Played quarterback at Illinois until they moved him, and then he caught 82.', 87, 83, 70, 72, 82, 85, 63],
     ['now-nyj-wilson', 'Garrett Wilson', '2022–', 'Nine different quarterbacks have thrown him the ball and he is still open every week.', 92, 89, 87, 79, 91, 96, 65],
     ['now-nyj-lacy', 'Caullin Lacy', '2026–', 'Caullin Lacy: Louisville; 183 pounds, 78 speed, NYJ WR6.', 78, 64, 59, 60, 68, 70, 58],
-    ['now-nyj-patrick', 'Tim Patrick', '2026–', 'Missed two entire seasons to his legs and turned up in New York at 32.', 87, 90, 76, 82, 86, 80, 87],
     ['now-nyj-smith', 'Arian Smith', '2025–', 'Ran a 4.36 at Georgia and dropped a lot of what came his way.', 94, 75, 71, 66, 78, 82, 65],
   ],
   phi: [
@@ -256,25 +256,25 @@ const POOLS: Record<string, Row[]> = {
   ],
   pit: [
     ['now-pit-bernard', 'Germie Bernard', '2026–', 'Blocks like he means it, and Alabama trusted him on every third down.', 91, 83, 79, 76, 79, 87, 79],
+    ['now-pit-hurleman', 'Max Hurleman', '2026–', 'Max Hurleman: Notre Dame; 200 pounds, 78 speed, PIT WR6.', 78, 64, 59, 60, 68, 70, 69],
     ['now-pit-metcalf', 'DK Metcalf', '2025–', 'Weighs 235 pounds and ran down a defensive back from behind on television.', 94, 83, 84, 87, 92, 86, 97],
     ['now-pit-skowronek', 'Ben Skowronek', '2024–', 'Blocks like an offensive lineman and catches about eight passes a year.', 85, 88, 72, 73, 85, 77, 90],
     ['now-pit-wetjen', 'Kaden Wetjen', '2026–', 'Returned kicks at Iowa, and that is exactly what he does here.', 90, 77, 65, 66, 79, 86, 64],
-    ['now-pit-burgess', 'Cole Burgess', '2026–', 'Cole Burgess: SUNY Cortland; 192 pounds, 82 speed, PIT WR3.', 82, 68, 63, 64, 72, 75, 70],
-    ['now-pit-pittman', 'Michael Pittman Jr.', '2026–', 'Six foot four, and he arrived to catch the ball on third and seven again.', 88, 89, 82, 87, 92, 84, 92],
     ['now-pit-wilson', 'Roman Wilson', '2024–', 'Third round pick who missed his entire rookie season with an ankle.', 93, 82, 73, 71, 85, 84, 66],
+    ['now-pit-burgess', 'Cole Burgess', '2026–', 'Cole Burgess: SUNY Cortland; 192 pounds, 78 speed, PIT WR6.', 78, 64, 59, 60, 68, 70, 69],
+    ['now-pit-pittman', 'Michael Pittman Jr.', '2026–', 'Six foot four, and he arrived to catch the ball on third and seven again.', 88, 89, 82, 87, 92, 84, 92],
   ],
   sf: [
     ['now-sf-aiyuk', 'Brandon Aiyuk', '2020–', 'Aiyuk brings an Arizona State background and a 200-pound frame to San Francisco.', 90, 89, 75, 77, 89, 91, 75],
     ['now-ind-allen', 'Keenan Allen', '2026–', 'Keenan Allen: California; 211 pounds, 93 jumping, SF WR6.', 88, 87, 81, 80, 92, 90, 84],
-    ['now-sf-cooks', 'Brandin Cooks', '2026–', 'Oregon State produced his speed; San Francisco gets the veteran receiver.', 92, 85, 76, 73, 85, 86, 63],
     ['now-sf-cowing', 'Jacob Cowing', '2024–', 'Weighs 168 pounds and is the quickest man in the building over ten yards.', 93, 79, 77, 74, 81, 85, 51],
     ['now-sf-evans', 'Mike Evans', '2026–', 'Eleven straight thousand yard seasons, and he moved for the first time at 33.', 88, 93, 87, 90, 98, 87, 99],
     ['now-sf-hodge', 'KhaDarel Hodge', '2026–', 'KhaDarel Hodge: Prairie View A&M; 210 pounds, 78 speed, SF WR6.', 78, 64, 59, 60, 68, 70, 78],
     ['now-sf-robinson', 'Demarcus Robinson', '2025–', 'Ten seasons in the league and he still wins one jump ball a week.', 87, 86, 78, 77, 86, 85, 76],
     ['now-sf-samuel', 'Deebo Samuel Sr.', '2019–', 'A receiver who ran for eight touchdowns in a season, which nobody does.', 91, 83, 73, 78, 89, 94, 84],
     ['now-sf-watkins', 'Jordan Watkins', '2025–', 'Caught five touchdowns in one game at Ole Miss and nobody believed it.', 93, 86, 76, 71, 82, 79, 71],
-    ['now-sf-kirk', 'Christian Kirk', '2026–', 'Christian Kirk: Texas AM; 200 pounds, 90 speed, SF WR4.', 90, 89, 80, 77, 86, 89, 72],
-    ['now-sf-pearsall', 'Ricky Pearsall', '2024–', 'Ricky Pearsall: Florida; 191 pounds, 94 jumping, SF WR6.', 92, 91, 79, 73, 92, 85, 71],
+    ['now-sf-kirk', 'Christian Kirk', '2026–', 'Christian Kirk: Texas AM; 200 pounds, 90 speed, SF WR6.', 90, 89, 80, 77, 86, 89, 72],
+    ['now-sf-pearsall', 'Ricky Pearsall', '2024–', 'Ricky Pearsall: Florida; 191 pounds, 94 jumping, SF WR4.', 92, 91, 79, 73, 92, 85, 71],
     ['now-sf-stribling', 'De\'Zhaun Stribling', '2026–', 'Six foot two, and Ole Miss threw it up to him whenever the down was long.', 94, 84, 78, 77, 83, 84, 83],
   ],
   sea: [

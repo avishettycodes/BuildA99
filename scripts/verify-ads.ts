@@ -27,3 +27,9 @@ for (const path of ['index.html', '404.html', ...Object.keys(pageContent).map(id
 assert(readFileSync('dist/404.html', 'utf8').includes('noindex, follow'));
 assert(readFileSync('dist/ads.txt', 'utf8').includes('pub-1226733358806955'));
 console.log('Ad eligibility and generated content: PASS');
+
+const scoring = readFileSync('dist/ratings-and-scoring/index.html', 'utf8');
+assert(scoring.includes('Worked examples from the game engine'));
+assert.equal((scoring.match(/<table/g) ?? []).length, 4);
+assert(scoring.includes('Overall formula and positional weights'));
+assert(readFileSync('dist/privacy-policy/index.html', 'utf8').includes('Cloudflare hosts the public production site'));

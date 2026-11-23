@@ -47,3 +47,20 @@ from the hosting platform, not a successful homepage response.
 
 The review notice does not name the offending screen. These changes address observable
 placement and content issues; Google makes the approval decision and controls ad fill.
+
+## November 22 content-quality rejection
+
+The latest screenshot names Low value content. It is a site-quality review, not a
+request for an additional verification tag. The rating guide now includes controlled,
+reproducible examples from the actual engine and an interactive seven-trait calculator.
+The calculator does not save a run or use a daily attempt. Static HTML contains all
+four example tables and public source-method links. Production privacy disclosures now
+identify Cloudflare correctly. The main navigation exposes the guides from the menu.
+
+These improvements do not establish that Google considers the site sufficiently original
+or established. Do not resubmit automatically or treat passing technical checks as a
+content-quality approval. Review the public guide and factual operator/source details,
+collect genuine user feedback, and make substantive improvements before another request.
+Do not fabricate audience numbers, endorsements or author experience, or add repetitive
+articles solely to increase page count. Ad-unit and consent configuration remain separate
+from eligibility.

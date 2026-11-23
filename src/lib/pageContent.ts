@@ -1,4 +1,4 @@
-export const pageContent: Record<string, { title: string; sections: [string, string][] }> = {
+export const pageContent: Record<string, { title: string; updated?: string; sections: [string, string][] }> = {
   'how-to-play': {
     title: 'How to Play',
     sections: [
@@ -11,6 +11,7 @@ export const pageContent: Record<string, { title: string; sections: [string, str
   },
   'build-strategy': {
     title: 'Build Strategy: Choosing Seven Traits',
+    updated: 'November 22, 2026',
     sections: [
       ['Read the whole room before choosing', 'Each spin gives you a franchise pool, but you only take one trait from one player. Compare the useful ratings across every empty slot before locking a choice. A 97 in a slot with plenty of strong options can be less useful than a 92 that fills your last difficult slot. The right choice depends on the build you already have, not simply the largest number on the screen.'],
       ['Protect the floor', 'Overall gives substantial weight to the two weakest traits after adjusting for positional importance. Six outstanding numbers cannot completely hide one poor choice. In Normal mode, look for a strong usable rating in the attributes you have left. Avoid leaving a difficult attribute until the last spin, when you have no alternative slot to fill.'],
@@ -23,6 +24,7 @@ export const pageContent: Record<string, { title: string; sections: [string, str
   },
   'ratings-and-scoring': {
     title: 'How Ratings and Overall Work',
+    updated: 'November 22, 2026',
     sections: [
       ['What a rating represents', 'A trait is a game value for one part of a football player’s skill set. Taking a player’s speed does not add his other ratings to your build. You assemble seven separate contributions, and the finished player is fictional. These numbers are a model for an entertainment game, not official scouting evaluations or predictions about real careers.'],
       ['Current and All-Time pools', 'All-Time ratings are subjective ratings written for this game. Current ratings use the source model documented in the project, combining direct rating fields, derived categories and audited leader overrides. Some players require replacement-level estimates. The roster snapshot is fixed to an update date shown in Free Play; it is not a live feed. Current and All-Time use the same overall calculation.'],
@@ -44,11 +46,12 @@ export const pageContent: Record<string, { title: string; sections: [string, str
   },
   'privacy-policy': {
     title: 'Privacy Policy',
+    updated: 'November 22, 2026',
     sections: [
       ['Scope', 'This notice describes the current Build a 99 game. It does not cover external sites you choose to open. The operator and contact details appear below.'],
       ['Data on your device', 'The game stores your active run, player names you enter, saved builds, results, daily attempts, streak history, and preferences in this browser. The game does not upload these saves to a game account or a public leaderboard. Please use a fictional player name rather than personal or sensitive information.'],
-      ['Hosting and communications', 'Vercel hosts the site. Visiting a website sends technical information such as your IP address, requested URL, browser information, and request time to its hosting infrastructure. Hosting logs may be processed for delivery, security, and troubleshooting. If you email us, we receive your address and the information you choose to send, and use it to respond.'],
-      ['Advertising', 'The site shows ads served by Google AdSense. Google and its partners may use cookies and similar technologies to serve ads, limit how often you see them, measure them and, where the law allows, personalize them based on your visits to this and other websites. Google explains how it uses this information at policies.google.com/technologies/partner-sites. You can turn off personalized ads in My Ad Center at myadcenter.google.com. Advertising availability depends on the site’s active AdSense and consent configuration. If a consent message is available, use its controls to review or change your choices.'],
+      ['Hosting and communications', 'Cloudflare hosts the public production site. A separate Vercel deployment is used for testing. Visiting a website sends technical information such as your IP address, requested URL, browser information, and request time to its hosting infrastructure. Hosting logs may be processed for delivery, security, and troubleshooting. If you email us, we receive your address and the information you choose to send, and use it to respond.'],
+      ['Advertising', 'The site is being prepared for Google AdSense advertising. Ad delivery depends on approval and the active ad configuration; ads may not be present. When enabled, Google and its partners may use cookies and similar technologies to serve ads, limit how often you see them, measure them and, where the law allows, personalize them based on your visits to this and other websites. Google explains how it uses this information at policies.google.com/technologies/partner-sites. You can turn off personalized ads in My Ad Center at myadcenter.google.com. Advertising availability depends on the site’s active AdSense and consent configuration. If a consent message is available, use its controls to review or change your choices.'],
       ['Analytics and sharing', 'This version does not include a third-party analytics SDK, account registration, or payments. Copying or downloading a result happens on your device. If you choose a share destination, that service receives the content you share and its own privacy policy applies.'],
       ['Storage and retention', 'Local saves remain until you remove them, clear this site’s browser data, or your browser removes them. Daily history is capped at the latest 7,300 stored attempts. You can delete individual named builds from YOUR BUILDS. Hosting and email records are separate from browser saves; ask the operator about records it holds and applicable retention.'],
       ['Your choices and rights', 'You can clear this site’s data through your browser settings. This removes local progress and preferences and cannot be undone through the game. Depending on where you live, you may have rights to access, correct, delete, restrict, or object to processing of personal information, and to complain to a privacy regulator. Contact the operator to make a request. We cannot retrieve a local save that was never sent to us.'],
@@ -58,12 +61,13 @@ export const pageContent: Record<string, { title: string; sections: [string, str
   },
   'cookie-policy': {
     title: 'Cookie and Browser Storage Policy',
+    updated: 'November 22, 2026',
     sections: [
-      ['What this game uses', 'The game code itself does not set HTTP cookies. It uses localStorage, which saves information in your browser between visits. Storage rules can apply to localStorage as well as cookies. Google AdSense, which serves the ads, does use cookies and is described under Advertising below. Hosting infrastructure may separately process technical requests.'],
+      ['What this game uses', 'The game code itself does not set HTTP cookies. It uses localStorage, which saves information in your browser between visits. Storage rules can apply to localStorage as well as cookies. If advertising is enabled, Google AdSense and its partners may use cookies as described under Advertising below. Hosting infrastructure may separately process technical requests.'],
       ['Active run and preferences', 'megatron.run.v1 stores session bookkeeping, setup, and sound preference. A new page load discards the previous run and records an unfinished daily as abandoned. builda99.theme stores your selected appearance. builda99.menu stores your selected menu section. The older “megatron” key names remain so existing players do not lose their saves.'],
       ['Saved builds and daily history', 'megatron.hall.v1 stores named players for YOUR BUILDS and the local leaderboard. builda99.daily.v1 stores daily attempts and results used for attempt limits, streaks, and personal bests. These values are not advertising identifiers.'],
       ['Your controls', 'Use your browser’s site-data settings to inspect or clear stored data for this domain. Clearing it removes local saves, daily history, and preferences. Blocking storage may prevent progress from surviving a reload. Deleting browser data does not delete separate hosting or email records.'],
-      ['Advertising', 'Ads on this site come from Google AdSense. Google and its partners may set or read cookies and use similar technologies on this site to deliver ads, measure them and, where permitted, personalize them. Where a consent message is available, use its controls to review or change your choices. You can also manage ad personalization at myadcenter.google.com and block or delete cookies in your browser settings. Google’s own policy applies to its cookies.'],
+      ['Advertising', 'Google AdSense is the planned advertising provider. Ad delivery depends on approval and configuration; ads may not be present. Google and its partners may set or read cookies and use similar technologies on this site to deliver ads, measure them and, where permitted, personalize them. Where a consent message is available, use its controls to review or change your choices. You can also manage ad personalization at myadcenter.google.com and block or delete cookies in your browser settings. Google’s own policy applies to its cookies.'],
       ['Analytics', 'No analytics cookies are integrated in this version. If analytics are introduced, we will update this page and provide any required consent controls before they start.'],
     ],
   },

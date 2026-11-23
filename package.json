@@ -10,9 +10,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "verify:ads": "jiti scripts/verify-ads.ts",
+    "verify:examples": "jiti scripts/verify-scoring-examples.ts",
     "verify:data": "jiti scripts/verify-data.ts",
     "verify:rng": "jiti scripts/verify-rng.ts",
-    "verify": "npm run verify:data && npm run verify:current && npm run verify:99 && npm run verify:rng && npm run verify:run && npm run verify:scoring && npm run verify:career && npm run verify:audio && npm run verify:leaderboard && npm run verify:copy && npm run verify:daily",
+    "verify": "npm run verify:data && npm run verify:current && npm run verify:99 && npm run verify:rng && npm run verify:run && npm run verify:scoring && npm run verify:career && npm run verify:audio && npm run verify:leaderboard && npm run verify:copy && npm run verify:examples && npm run verify:daily",
     "verify:run": "jiti scripts/verify-run.ts",
     "verify:scoring": "jiti scripts/verify-scoring.ts",
     "verify:career": "jiti scripts/verify-career.ts && jiti scripts/verify-career-v2.ts",
@@ -30,7 +31,7 @@
     "verify:audio": "jiti scripts/verify-audio.ts",
     "build:only": "tsc -b && vite build && npm run build:seo",
     "verify:daily": "jiti scripts/verify-daily.ts && jiti scripts/verify-daily-balance.ts && WORST=1 jiti scripts/verify-daily-balance.ts",
-    "build:seo": "jiti scripts/generate-seo.ts && npm run verify:ads"
+    "build:seo": "node scripts/build-seo.mjs && npm run verify:ads"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.0",

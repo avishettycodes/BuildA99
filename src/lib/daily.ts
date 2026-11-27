@@ -66,7 +66,7 @@ export const DAILY_TARGETS: Record<Era, Record<Position, number>> = {
 };
 
 export const DAILY_LOW_TARGETS: Record<Era, Record<Position, number>> = {
-  current: { QB: 59, RB: 59, WR: 58, TE: 57 },
+  current: { QB: 60, RB: 59, WR: 58, TE: 57 },
   alltime: { QB: 44, RB: 39, WR: 53, TE: 48 },
 };
 

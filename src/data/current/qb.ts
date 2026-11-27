@@ -1,8 +1,8 @@
 import type { Player } from '../types';
 
 /**
- * 2026 Week 11 offensive rosters as of November 22. Ratings are generated from
- * EA SPORTS Madden NFL 27 Week 10 ratings, the latest official update on this date.
+ * 2026 Week 12 offensive rosters as of November 27. Ratings are generated from
+ * EA SPORTS Madden NFL 27 Week 11 ratings, the latest official update on this date.
  *
  * Row format:
  *   [id, name, years, blurb, ARM, ACC, DEEP, PKT, MOB, PRO, CLT]
@@ -15,6 +15,7 @@ const POOLS: Record<string, Row[]> = {
     ['now-ari-aguilar', 'Joey Aguilar', '2026–', 'Joey Aguilar: Tennessee; 225 pounds, 90 toughness, ARI QB3.', 88, 78, 83, 76, 81, 61, 70],
     ['now-ari-beck', 'Carson Beck', '2026–', 'Threw for 3,900 at Georgia and then transferred to Miami for a lot of money.', 89, 84, 85, 73, 81, 74, 76],
     ['now-cin-johnson', 'Josh Johnson', '2026–', 'Josh Johnson: San Diego; 219 pounds, 84 throw power, ARI QB2.', 84, 77, 77, 75, 82, 67, 70],
+    ['now-bal-slovis', 'Kedon Slovis', '2026–', 'Kedon Slovis: BYU; 223 pounds, 86 throw power, ARI QB4.', 86, 78, 79, 70, 85, 66, 70],
     ['now-ari-minshew', 'Gardner Minshew II', '2026–', 'The mustache arrived in the desert to hold a clipboard for a while.', 86, 87, 83, 84, 82, 78, 84],
   ],
   atl: [
@@ -24,17 +25,15 @@ const POOLS: Record<string, Row[]> = {
     ['now-atl-tua', 'Tua Tagovailoa', '2026–', 'Fastest release in football, and everybody holds their breath when he goes down.', 87, 83, 86, 83, 83, 77, 80],
   ],
   bal: [
-    ['now-ari-brissett', 'Jacoby Brissett', '2026–', 'Jacoby Brissett: N.C. State; 235 pounds, 90 throw power, BAL QB1.', 90, 84, 88, 73, 79, 76, 81],
+    ['now-ari-brissett', 'Jacoby Brissett', '2026–', 'Jacoby Brissett: N.C. State; 235 pounds, 90 throw power, BAL QB1.', 90, 84, 88, 73, 79, 79, 82],
     ['now-bal-fagnano', 'Joe Fagnano', '2025–', 'Threw for 9,000 yards at Maine and Connecticut, which nobody was watching.', 86, 78, 80, 72, 83, 66, 72],
-    ['now-bal-slovis', 'Kedon Slovis', '2026–', 'Kedon Slovis: BYU; 223 pounds, 86 throw power, BAL QB3.', 86, 78, 79, 70, 85, 66, 70],
     ['now-bal-huntley', 'Tyler Huntley', '2020–', 'Made a Pro Bowl as an alternate without throwing a touchdown that season.', 86, 83, 81, 82, 89, 73, 79],
     ['now-bal-lamar', 'Lamar Jackson', '2018–', 'Nobody has ever run this position like him, and now he throws it better too.', 93, 93, 91, 99, 99, 98, 95],
-    ['now-bal-thompson', 'Skylar Thompson', '2026–', 'Skylar Thompson: Kansas State; 219 pounds, 88 throw power, BAL QB6.', 88, 79, 83, 73, 85, 69, 72],
+    ['now-bal-thompson', 'Skylar Thompson', '2026–', 'Skylar Thompson: Kansas State; 219 pounds, 88 throw power, BAL QB5.', 88, 79, 83, 73, 85, 69, 72],
   ],
   buf: [
     ['now-buf-allen', 'Josh Allen', '2018–', 'An MVP built like a tight end who has never once considered sliding.', 98, 93, 99, 99, 90, 99, 97],
     ['now-buf-kallen', 'Kyle Allen', '2023–', 'Started 22 games for three bad teams and lost eighteen of them.', 84, 80, 80, 69, 79, 69, 73],
-    ['now-buf-buechele', 'Shane Buechele', '2026–', 'Shane Buechele: SMU; 210 pounds, 77 throw power, BUF QB6.', 77, 67, 70, 59, 70, 55, 62],
   ],
   car: [
     ['now-car-king', 'Haynes King', '2026–', 'Played six college seasons, rebuilt both knees, and stayed mobile enough to keep a roster spot.', 87, 82, 82, 75, 93, 61, 71],
@@ -44,8 +43,7 @@ const POOLS: Record<string, Row[]> = {
   chi: [
     ['now-chi-bagent', 'Tyson Bagent', '2023–', 'Came out of Division II, and his father wrestles arms for a living.', 86, 77, 78, 72, 86, 69, 75],
     ['now-chi-keenum', 'Case Keenum', '2025–', 'Has started for seven franchises and won a playoff game on a miracle.', 86, 82, 82, 80, 75, 73, 75],
-    ['now-chi-moss', 'Miller Moss', '2026–', 'Miller Moss: Louisville; 211 pounds, 77 throw power, CHI QB6.', 77, 67, 70, 59, 70, 55, 62],
-    ['now-chi-caleb', 'Caleb Williams', '2024–', 'Paints his nails before games and throws ropes off his back foot when it breaks down.', 97, 91, 95, 96, 95, 93, 93],
+    ['now-chi-caleb', 'Caleb Williams', '2024–', 'Paints his nails before games and throws ropes off his back foot when it breaks down.', 97, 91, 95, 96, 95, 91, 91],
   ],
   cin: [
     ['now-cin-burrow', 'Joe Burrow', '2020–', 'Puts it on the numbers from 40 yards while a defensive end lands on him.', 88, 99, 94, 98, 86, 96, 99],
@@ -68,7 +66,7 @@ const POOLS: Record<string, Row[]> = {
   ],
   det: [
     ['now-det-dobbs', 'Joshua Dobbs', '2026–', 'An aerospace engineer who keeps getting hired to learn playbooks fast.', 85, 82, 82, 82, 87, 71, 75],
-    ['now-det-goff', 'Jared Goff', '2021–', 'Throws the prettiest ball in the sport from inside a perfectly clean pocket.', 90, 95, 88, 83, 77, 94, 90],
+    ['now-det-goff', 'Jared Goff', '2021–', 'Throws the prettiest ball in the sport from inside a perfectly clean pocket.', 90, 95, 90, 83, 77, 94, 90],
   ],
   gb: [
     ['now-gb-love', 'Jordan Love', '2020–', 'Sat behind a legend for three seasons, then looked like a natural.', 94, 92, 96, 85, 83, 89, 89],
@@ -80,6 +78,7 @@ const POOLS: Record<string, Row[]> = {
     ['now-hou-mertz', 'Graham Mertz', '2026–', 'Graham Mertz: Florida; 212 pounds, 86 throw power, HOU QB3.', 86, 82, 79, 71, 80, 67, 71],
   ],
   ind: [
+    ['now-buf-buechele', 'Shane Buechele', '2026–', 'Shane Buechele: SMU; 210 pounds, 86 toughness, IND QB3.', 82, 75, 77, 59, 75, 63, 69],
     ['now-ind-leonard', 'Riley Leonard', '2025–', 'Ran Notre Dame to a title game on his legs and a lot of nerve.', 89, 80, 83, 77, 88, 73, 73],
     ['now-ind-richardson', 'Anthony Richardson Sr.', '2023–', 'Ran for 200 yards in a game and completed 47 percent in the same month.', 96, 78, 85, 82, 93, 67, 70],
   ],
@@ -90,7 +89,7 @@ const POOLS: Record<string, Row[]> = {
   ],
   kc: [
     ['now-kc-fields', 'Justin Fields', '2026–', 'Still the fastest quarterback alive and still nobody knows where the ball is going.', 91, 82, 85, 82, 96, 66, 72],
-    ['now-kc-mahomes', 'Patrick Mahomes', '2017–', 'Has won three rings before turning 30 and finds something when the play is dead.', 97, 93, 93, 96, 90, 99, 97],
+    ['now-kc-mahomes', 'Patrick Mahomes', '2017–', 'Has won three rings before turning 30 and finds something when the play is dead.', 97, 92, 94, 96, 90, 99, 97],
     ['now-kc-nussmeier', 'Garrett Nussmeier', '2026–', 'His father coached quarterbacks for twenty years and you can see it in the feet.', 88, 80, 82, 73, 79, 70, 78],
   ],
   lv: [
@@ -98,6 +97,7 @@ const POOLS: Record<string, Row[]> = {
     ['now-lv-oconnell', 'Aidan O\'Connell', '2023–', 'A fourth round pick from Purdue who keeps being the answer nobody wanted.', 86, 82, 82, 71, 79, 75, 78],
   ],
   lac: [
+    ['now-lac-browning', 'Jake Browning', '2026–', 'Jake Browning: Washington; 209 pounds, 81 throw power, LAC QB3.', 81, 71, 74, 63, 75, 59, 66],
     ['now-lac-herbert', 'Justin Herbert', '2020–', 'Six foot six with a cannon, and he threw for 400 with broken rib cartilage.', 96, 85, 90, 84, 86, 78, 81],
     ['now-lac-uiagalelei', 'DJ Uiagalelei', '2026–', 'DJ Uiagalelei: Florida State; 252 pounds, 86 throw power, LAC QB2.', 86, 80, 81, 74, 80, 64, 70],
     ['now-lac-lance', 'Trey Lance', '2025–', 'Fourth franchise before his 26th birthday, and the arm still looks the part.', 91, 79, 84, 77, 92, 58, 65],
@@ -105,7 +105,7 @@ const POOLS: Record<string, Row[]> = {
   lar: [
     ['now-lar-bennett', 'Stetson Bennett IV', '2023–', 'Won two national titles as a walk on and then vanished for a whole season.', 87, 79, 81, 73, 90, 74, 76],
     ['now-lar-simpson', 'Ty Simpson', '2026–', 'Waited three years behind two starters at Alabama and then looked ready.', 90, 84, 85, 83, 86, 78, 81],
-    ['now-lar-stafford', 'Matthew Stafford', '2021–', 'Fires it into windows nobody else sees and won a ring at 34 doing it.', 95, 97, 96, 82, 75, 96, 94],
+    ['now-lar-stafford', 'Matthew Stafford', '2021–', 'Fires it into windows nobody else sees and won a ring at 34 doing it.', 95, 97, 94, 82, 75, 96, 94],
     ['now-lar-caldwell', 'Matthew Caldwell', '2026–', 'Matthew Caldwell: Texas; 209 pounds, 79 throw power, LAR QB4.', 79, 69, 72, 61, 72, 57, 64],
   ],
   mia: [
@@ -121,7 +121,7 @@ const POOLS: Record<string, Row[]> = {
   ],
   ne: [
     ['now-ne-devito', 'Tommy DeVito', '2026–', 'Undrafted kid from New Jersey who won three straight and became a folk hero.', 83, 78, 77, 73, 87, 70, 73],
-    ['now-ne-maye', 'Drake Maye', '2024–', 'Third overall, and by year two he was throwing people open all over the field.', 94, 91, 94, 91, 89, 84, 91],
+    ['now-ne-maye', 'Drake Maye', '2024–', 'Third overall, and by year two he was throwing people open all over the field.', 94, 89, 94, 91, 89, 84, 91],
     ['now-ne-morton', 'Behren Morton', '2026–', 'Texas Tech gunslinger who played through about nine separate injuries.', 86, 80, 80, 73, 81, 64, 71],
   ],
   no: [
@@ -137,7 +137,7 @@ const POOLS: Record<string, Row[]> = {
   nyj: [
     ['now-nyj-klubnik', 'Cade Klubnik', '2026–', 'Won an ACC title at Clemson and arrived to hold a clipboard for a 35 year old.', 92, 81, 86, 82, 89, 67, 72],
     ['now-nyj-levis', 'Will Levis', '2026–', 'Will Levis: Kentucky; 229 pounds, 77 throw power, NYJ QB6.', 77, 67, 70, 59, 70, 55, 62],
-    ['now-nyj-geno', 'Geno Smith', '2026–', 'Nobody wanted him for the better part of a decade and he starts at 35.', 88, 87, 86, 79, 83, 81, 82],
+    ['now-nyj-geno', 'Geno Smith', '2026–', 'Nobody wanted him for the better part of a decade and he starts at 35.', 88, 87, 86, 79, 83, 82, 82],
   ],
   phi: [
     ['now-phi-mckee', 'Tanner McKee', '2023–', 'Sixth round pick who threw for 300 yards the first time they let him.', 87, 82, 83, 66, 81, 74, 78],
@@ -148,31 +148,29 @@ const POOLS: Record<string, Row[]> = {
   pit: [
     ['now-pit-allar', 'Drew Allar', '2026–', 'Six foot five with an enormous arm and a college career people argued about.', 91, 82, 84, 78, 81, 76, 79],
     ['now-pit-howard', 'Will Howard', '2025–', 'Won a national title at Ohio State and went in the sixth round anyway.', 86, 80, 83, 70, 83, 74, 79],
-    ['now-pit-rodgers', 'Aaron Rodgers', '2025–', 'Turned 42 in a town that only wants to know whether you can still play.', 93, 86, 89, 80, 77, 89, 88],
     ['now-pit-rudolph', 'Mason Rudolph', '2024–', 'Got in a helmet swinging brawl once and has been rehabilitating it ever since.', 86, 82, 82, 73, 72, 75, 79],
   ],
   sf: [
     ['now-sf-macjones', 'Mac Jones', '2025–', 'Came off the bench in September and threw for 300 in three straight.', 86, 88, 83, 70, 83, 82, 85],
-    ['now-sf-purdy', 'Brock Purdy', '2022–', 'Went last in the entire draft and reached a Super Bowl fourteen months later.', 89, 97, 91, 88, 87, 93, 91],
+    ['now-sf-purdy', 'Brock Purdy', '2022–', 'Went last in the entire draft and reached a Super Bowl fourteen months later.', 89, 97, 93, 88, 87, 94, 92],
     ['now-sf-rourke', 'Kurtis Rourke', '2026–', 'Played a whole season at Indiana on a torn knee and told almost nobody.', 90, 78, 82, 67, 78, 72, 73],
   ],
   sea: [
-    ['now-sea-darnold', 'Sam Darnold', '2025–', 'Fifth franchise, and he finally landed somewhere that wanted him to be himself.', 91, 88, 95, 82, 83, 85, 87],
+    ['now-sea-darnold', 'Sam Darnold', '2025–', 'Fifth franchise, and he finally landed somewhere that wanted him to be himself.', 91, 89, 95, 82, 83, 82, 86],
     ['now-sea-lock', 'Drew Lock', '2023–', 'Won a Sunday night game in relief and it was the highlight of his career.', 89, 82, 84, 74, 85, 77, 81],
     ['now-sea-milroe', 'Jalen Milroe', '2025–', 'The fastest man in the draft played quarterback, and they took him anyway.', 92, 76, 85, 76, 96, 65, 71],
   ],
   tb: [
     ['now-tb-jdaniels', 'Jalon Daniels', '2026–', 'Kansas quarterback whose back kept taking whole seasons away from him.', 87, 78, 82, 78, 88, 58, 66],
     ['now-tb-mayfield', 'Baker Mayfield', '2023–', 'Nobody wanted him at all in 2023 and he throws for 4,000 yards a season now.', 95, 84, 91, 85, 87, 82, 85],
-    ['now-tb-rush', 'Cooper Rush', '2026–', 'Cooper Rush: Central Michigan; 224 pounds, 77 throw power, TB QB6.', 77, 67, 70, 59, 70, 55, 62],
     ['now-tb-stick', 'Easton Stick', '2026–', 'Easton Stick: North Dakota St.; 224 pounds, 90 toughness, TB QB3.', 83, 77, 79, 75, 90, 73, 77],
   ],
   ten: [
     ['now-ten-trubisky', 'Mitchell Trubisky', '2026–', 'Went second overall in 2017 and has been a career backup for most of the decade.', 89, 79, 83, 77, 88, 67, 71],
-    ['now-ten-ward', 'Cam Ward', '2025–', 'Went from no scholarship offers to first overall in five years.', 91, 84, 86, 88, 87, 71, 79],
+    ['now-ten-ward', 'Cam Ward', '2025–', 'Went from no scholarship offers to first overall in five years.', 91, 84, 86, 88, 87, 75, 81],
   ],
   was: [
-    ['now-was-daniels', 'Jayden Daniels', '2024–', 'Won Rookie of the Year and threw a Hail Mary that beat Chicago at the gun.', 92, 89, 88, 87, 95, 70, 80],
+    ['now-was-daniels', 'Jayden Daniels', '2024–', 'Won Rookie of the Year and threw a Hail Mary that beat Chicago at the gun.', 92, 90, 90, 89, 95, 77, 83],
     ['now-was-kaliakmanis', 'Athan Kaliakmanis', '2026–', 'Rutgers arm who went undrafted and survived every cut this summer.', 87, 77, 81, 75, 81, 69, 78],
     ['now-was-mariota', 'Marcus Mariota', '2024–', 'Came in twice for an injured starter and won both games without any fuss.', 86, 85, 81, 82, 89, 79, 82],
   ],

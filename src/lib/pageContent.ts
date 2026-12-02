@@ -9,6 +9,13 @@ export const pageContent: Record<string, { title: string; updated?: string; sect
       ['For fun', 'This is a fictional football simulation. Game ratings and career results are not scouting advice, real predictions, betting advice, or official league statistics. There are no entry fees or cash prizes in this version.'],
     ],
   },
+  'strategy-study': {
+    title: 'Strategy Study: Does the Biggest Rating Make the Best Build?',
+    updated: 'December 2, 2026',
+    sections: [
+      ['The question', 'A visible 99 is an easy pick to justify. The harder question is which trait you will be forced to fill later. This original experiment compares taking the largest rating now with forecasting a finished seven-trait build. It uses actual franchise pools and legal game runs, and reports both improvements and failures.'],
+    ],
+  },
   'build-strategy': {
     title: 'Build Strategy: Choosing Seven Traits',
     updated: 'November 22, 2026',

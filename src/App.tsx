@@ -205,7 +205,7 @@ export default function App() {
       </header>
 
       {(!inRun && !viewing || showingLegal) && <nav aria-label="Main navigation" className="mx-auto flex max-w-4xl flex-wrap gap-x-5 gap-y-2 border-b border-white/10 px-5 py-4 text-sm text-white/80">
-        {([['', 'Play'], ['build-strategy', 'Strategy'], ['ratings-and-scoring', 'Scoring lab'], ['about', 'About']] as const).map(([id, label]) => <a key={id} href={id ? `/${id}/` : '/'} aria-current={legalPage === id ? 'page' : undefined} className="underline-offset-4 hover:text-hazard hover:underline aria-[current=page]:text-hazard">{label}</a>)}
+        {([['', 'Play'], ['build-strategy', 'Strategy'], ['strategy-study', 'Study'], ['ratings-and-scoring', 'Scoring lab'], ['about', 'About']] as const).map(([id, label]) => <a key={id} href={id ? `/${id}/` : '/'} aria-current={legalPage === id ? 'page' : undefined} className="underline-offset-4 hover:text-hazard hover:underline aria-[current=page]:text-hazard">{label}</a>)}
       </nav>}
       {showingLegal && <LegalPage page={legalPage} />}
       {missingPage && <main className="mx-auto max-w-3xl px-5 py-12"><h1 className="font-display text-4xl">Page not found</h1><a href="/" className="mt-4 block text-hazard underline">Back to game</a></main>}

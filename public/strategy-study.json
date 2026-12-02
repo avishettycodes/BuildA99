@@ -1,0 +1,460 @@
+{
+  "version": "pick-study-v1",
+  "published": "2026-12-02",
+  "rosterDate": "2026-11-27",
+  "inputsHash": "e904379f73448f69c6a24afbb9c8556e34db91546b3a45e4060734f782a568e7",
+  "pairsPerCase": 1000,
+  "totalPairs": 8000,
+  "cases": [
+    {
+      "era": "alltime",
+      "position": "QB",
+      "pairs": 1000,
+      "largest": {
+        "mean": 93.211,
+        "median": 94,
+        "p10": 90,
+        "p90": 95
+      },
+      "forecast": {
+        "mean": 93.807,
+        "median": 94,
+        "p10": 92,
+        "p90": 95
+      },
+      "higher": 441,
+      "tied": 267,
+      "lower": 292,
+      "meanDifference": 0.596,
+      "minDifference": -10,
+      "maxDifference": 10
+    },
+    {
+      "era": "alltime",
+      "position": "RB",
+      "pairs": 1000,
+      "largest": {
+        "mean": 94.041,
+        "median": 94,
+        "p10": 92,
+        "p90": 96
+      },
+      "forecast": {
+        "mean": 94.172,
+        "median": 94,
+        "p10": 92,
+        "p90": 96
+      },
+      "higher": 350,
+      "tied": 331,
+      "lower": 319,
+      "meanDifference": 0.131,
+      "minDifference": -5,
+      "maxDifference": 5
+    },
+    {
+      "era": "alltime",
+      "position": "WR",
+      "pairs": 1000,
+      "largest": {
+        "mean": 94.653,
+        "median": 95,
+        "p10": 93,
+        "p90": 97
+      },
+      "forecast": {
+        "mean": 94.932,
+        "median": 95,
+        "p10": 93,
+        "p90": 96
+      },
+      "higher": 357,
+      "tied": 387,
+      "lower": 256,
+      "meanDifference": 0.279,
+      "minDifference": -5,
+      "maxDifference": 6
+    },
+    {
+      "era": "alltime",
+      "position": "TE",
+      "pairs": 1000,
+      "largest": {
+        "mean": 90.656,
+        "median": 91,
+        "p10": 87,
+        "p90": 94
+      },
+      "forecast": {
+        "mean": 91.92,
+        "median": 92,
+        "p10": 89,
+        "p90": 94
+      },
+      "higher": 572,
+      "tied": 192,
+      "lower": 236,
+      "meanDifference": 1.264,
+      "minDifference": -7,
+      "maxDifference": 9
+    },
+    {
+      "era": "current",
+      "position": "QB",
+      "pairs": 1000,
+      "largest": {
+        "mean": 87.362,
+        "median": 88,
+        "p10": 83,
+        "p90": 91
+      },
+      "forecast": {
+        "mean": 88.841,
+        "median": 89,
+        "p10": 86,
+        "p90": 91
+      },
+      "higher": 606,
+      "tied": 187,
+      "lower": 207,
+      "meanDifference": 1.479,
+      "minDifference": -6,
+      "maxDifference": 10
+    },
+    {
+      "era": "current",
+      "position": "RB",
+      "pairs": 1000,
+      "largest": {
+        "mean": 89.569,
+        "median": 90,
+        "p10": 87,
+        "p90": 92
+      },
+      "forecast": {
+        "mean": 90.287,
+        "median": 90,
+        "p10": 89,
+        "p90": 92
+      },
+      "higher": 508,
+      "tied": 240,
+      "lower": 252,
+      "meanDifference": 0.718,
+      "minDifference": -5,
+      "maxDifference": 7
+    },
+    {
+      "era": "current",
+      "position": "WR",
+      "pairs": 1000,
+      "largest": {
+        "mean": 89.794,
+        "median": 90,
+        "p10": 87,
+        "p90": 93
+      },
+      "forecast": {
+        "mean": 91.152,
+        "median": 91,
+        "p10": 89,
+        "p90": 93
+      },
+      "higher": 638,
+      "tied": 129,
+      "lower": 233,
+      "meanDifference": 1.358,
+      "minDifference": -5,
+      "maxDifference": 9
+    },
+    {
+      "era": "current",
+      "position": "TE",
+      "pairs": 1000,
+      "largest": {
+        "mean": 85.796,
+        "median": 86,
+        "p10": 82,
+        "p90": 89
+      },
+      "forecast": {
+        "mean": 86.873,
+        "median": 87,
+        "p10": 85,
+        "p90": 89
+      },
+      "higher": 548,
+      "tied": 176,
+      "lower": 276,
+      "meanDifference": 1.077,
+      "minDifference": -6,
+      "maxDifference": 8
+    }
+  ],
+  "examples": [
+    {
+      "label": "Largest forecast advantage in the sample",
+      "comparison": {
+        "era": "alltime",
+        "position": "QB",
+        "seed": "pick-study-v1:alltime:QB:362",
+        "largest": {
+          "overall": 86,
+          "weakest": 58,
+          "picks": [
+            {
+              "teamId": "no",
+              "team": "New Orleans Saints",
+              "playerId": "no-brees",
+              "player": "Drew Brees",
+              "attribute": "accuracy",
+              "value": 99
+            },
+            {
+              "teamId": "nyg",
+              "team": "New York Giants",
+              "playerId": "nyg-eli",
+              "player": "Eli Manning",
+              "attribute": "clutch",
+              "value": 96
+            },
+            {
+              "teamId": "min",
+              "team": "Minnesota Vikings",
+              "playerId": "min-culpepper",
+              "player": "Daunte Culpepper",
+              "attribute": "armStrength",
+              "value": 96
+            },
+            {
+              "teamId": "det",
+              "team": "Detroit Lions",
+              "playerId": "det-stafford",
+              "player": "Matthew Stafford",
+              "attribute": "deepBall",
+              "value": 94
+            },
+            {
+              "teamId": "pit",
+              "team": "Pittsburgh Steelers",
+              "playerId": "pit-ben",
+              "player": "Ben Roethlisberger",
+              "attribute": "pocketPresence",
+              "value": 95
+            },
+            {
+              "teamId": "den",
+              "team": "Denver Broncos",
+              "playerId": "den-peyton",
+              "player": "Peyton Manning",
+              "attribute": "processing",
+              "value": 99
+            },
+            {
+              "teamId": "lar",
+              "team": "Los Angeles Rams",
+              "playerId": "lar-ferragamo",
+              "player": "Vince Ferragamo",
+              "attribute": "mobility",
+              "value": 58
+            }
+          ]
+        },
+        "forecast": {
+          "overall": 96,
+          "weakest": 92,
+          "picks": [
+            {
+              "teamId": "no",
+              "team": "New Orleans Saints",
+              "playerId": "no-brees",
+              "player": "Drew Brees",
+              "attribute": "accuracy",
+              "value": 99
+            },
+            {
+              "teamId": "nyg",
+              "team": "New York Giants",
+              "playerId": "nyg-eli",
+              "player": "Eli Manning",
+              "attribute": "clutch",
+              "value": 96
+            },
+            {
+              "teamId": "min",
+              "team": "Minnesota Vikings",
+              "playerId": "min-tarkenton",
+              "player": "Fran Tarkenton",
+              "attribute": "mobility",
+              "value": 92
+            },
+            {
+              "teamId": "det",
+              "team": "Detroit Lions",
+              "playerId": "det-stafford",
+              "player": "Matthew Stafford",
+              "attribute": "armStrength",
+              "value": 96
+            },
+            {
+              "teamId": "pit",
+              "team": "Pittsburgh Steelers",
+              "playerId": "pit-ben",
+              "player": "Ben Roethlisberger",
+              "attribute": "pocketPresence",
+              "value": 95
+            },
+            {
+              "teamId": "den",
+              "team": "Denver Broncos",
+              "playerId": "den-peyton",
+              "player": "Peyton Manning",
+              "attribute": "processing",
+              "value": 99
+            },
+            {
+              "teamId": "lar",
+              "team": "Los Angeles Rams",
+              "playerId": "lar-vanbrocklin",
+              "player": "Norm Van Brocklin",
+              "attribute": "deepBall",
+              "value": 97
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Largest forecast disadvantage in the sample",
+      "comparison": {
+        "era": "alltime",
+        "position": "QB",
+        "seed": "pick-study-v1:alltime:QB:653",
+        "largest": {
+          "overall": 94,
+          "weakest": 92,
+          "picks": [
+            {
+              "teamId": "ari",
+              "team": "Arizona Cardinals",
+              "playerId": "ari-kyler",
+              "player": "Kyler Murray",
+              "attribute": "mobility",
+              "value": 96
+            },
+            {
+              "teamId": "lv",
+              "team": "Las Vegas Raiders",
+              "playerId": "lv-lamonica",
+              "player": "Daryle Lamonica",
+              "attribute": "deepBall",
+              "value": 99
+            },
+            {
+              "teamId": "cle",
+              "team": "Cleveland Browns",
+              "playerId": "cle-graham",
+              "player": "Otto Graham",
+              "attribute": "clutch",
+              "value": 97
+            },
+            {
+              "teamId": "cin",
+              "team": "Cincinnati Bengals",
+              "playerId": "cin-burrow",
+              "player": "Joe Burrow",
+              "attribute": "accuracy",
+              "value": 96
+            },
+            {
+              "teamId": "kc",
+              "team": "Kansas City Chiefs",
+              "playerId": "kc-mahomes",
+              "player": "Patrick Mahomes",
+              "attribute": "armStrength",
+              "value": 97
+            },
+            {
+              "teamId": "no",
+              "team": "New Orleans Saints",
+              "playerId": "no-brees",
+              "player": "Drew Brees",
+              "attribute": "processing",
+              "value": 96
+            },
+            {
+              "teamId": "lar",
+              "team": "Los Angeles Rams",
+              "playerId": "lar-warner",
+              "player": "Kurt Warner",
+              "attribute": "pocketPresence",
+              "value": 92
+            }
+          ]
+        },
+        "forecast": {
+          "overall": 84,
+          "weakest": 58,
+          "picks": [
+            {
+              "teamId": "ari",
+              "team": "Arizona Cardinals",
+              "playerId": "ari-warner",
+              "player": "Kurt Warner",
+              "attribute": "accuracy",
+              "value": 96
+            },
+            {
+              "teamId": "lv",
+              "team": "Las Vegas Raiders",
+              "playerId": "lv-gannon",
+              "player": "Rich Gannon",
+              "attribute": "processing",
+              "value": 94
+            },
+            {
+              "teamId": "cle",
+              "team": "Cleveland Browns",
+              "playerId": "cle-graham",
+              "player": "Otto Graham",
+              "attribute": "clutch",
+              "value": 97
+            },
+            {
+              "teamId": "cin",
+              "team": "Cincinnati Bengals",
+              "playerId": "cin-burrow",
+              "player": "Joe Burrow",
+              "attribute": "pocketPresence",
+              "value": 94
+            },
+            {
+              "teamId": "kc",
+              "team": "Kansas City Chiefs",
+              "playerId": "kc-mahomes",
+              "player": "Patrick Mahomes",
+              "attribute": "armStrength",
+              "value": 97
+            },
+            {
+              "teamId": "no",
+              "team": "New Orleans Saints",
+              "playerId": "no-winston",
+              "player": "Jameis Winston",
+              "attribute": "deepBall",
+              "value": 92
+            },
+            {
+              "teamId": "lar",
+              "team": "Los Angeles Rams",
+              "playerId": "lar-ferragamo",
+              "player": "Vince Ferragamo",
+              "attribute": "mobility",
+              "value": 58
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

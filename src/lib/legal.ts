@@ -1,6 +1,7 @@
 export const LEGAL_LINKS = [
   ['how-to-play', 'How to Play'],
   ['build-strategy', 'Build Strategy'],
+  ['strategy-study', 'Strategy Study'],
   ['ratings-and-scoring', 'Ratings & Scoring'],
   ['about', 'About'],
   ['privacy-policy', 'Privacy Policy'],

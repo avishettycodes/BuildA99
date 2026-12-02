@@ -11,7 +11,7 @@ for (const page of ['build-strategy', 'ratings-and-scoring']) {
   assert(!canShowArticleAd(`/${page}/`, '?debug', ''));
   assert(!canShowArticleAd(`/${page}/`, '', '#privacy-policy'));
 }
-for (const path of ['/', '/404.html', '/missing/', '/how-to-play/', '/privacy-policy/', '/cookie-policy/', '/terms-of-use/', '/contact/', '/about/']) {
+for (const path of ['/strategy-study/', '/', '/404.html', '/missing/', '/how-to-play/', '/privacy-policy/', '/cookie-policy/', '/terms-of-use/', '/contact/', '/about/']) {
   assert(!canShowArticleAd(path, '', ''));
 }
 for (const path of ['index.html', '404.html', ...Object.keys(pageContent).map(id => `${id}/index.html`)]) {
@@ -33,3 +33,10 @@ assert(scoring.includes('Worked examples from the game engine'));
 assert.equal((scoring.match(/<table/g) ?? []).length, 4);
 assert(scoring.includes('Overall formula and positional weights'));
 assert(readFileSync('dist/privacy-policy/index.html', 'utf8').includes('Cloudflare hosts the public production site'));
+
+const study = readFileSync('dist/strategy-study/index.html', 'utf8');
+assert(study.includes('What the experiment found'));
+const report = JSON.parse(readFileSync('src/data/strategyStudy.json', 'utf8'));
+for (const example of report.examples) assert(study.includes(example.comparison.seed));
+assert.equal((study.match(/<table/g) ?? []).length, 3);
+assert(study.includes('strategy-study.csv'));

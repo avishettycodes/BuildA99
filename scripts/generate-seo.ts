@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ScoringExamples } from '../src/components/ScoringExamples';
 import { ScoringSources } from '../src/components/ScoringSources';
+import { StrategyStudy } from '../src/components/StrategyStudy';
 import { pageContent } from '../src/lib/pageContent';
 
 const origin = 'https://builda99.com';
@@ -10,6 +11,7 @@ const template = readFileSync('dist/index.html', 'utf8');
 const escape = (value: string) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const links = Object.entries(pageContent).map(([id, page]) => `<a href="/${id}/">${escape(page.title)}</a>`).join(' · ');
 const descriptions: Record<string, string> = {
+  'strategy-study': 'An original 8,000-pair strategy experiment using legal game builds, with measured results, complete pick comparisons and downloadable data.',
   'build-strategy': 'Plan your seven picks in Build a 99: protect weak traits, manage rerolls and adapt to daily challenges.',
   'ratings-and-scoring': 'Calculate overall with the Build a 99 scoring lab, compare worked examples for all four positions and inspect positional weights and source methods.',
   about: 'Learn about Build a 99, an independent football player builder with curated pools and fictional careers.',
@@ -48,11 +50,11 @@ function emit(path: string, body: string, title?: string, description?: string) 
   writeFileSync(`${directory}index.html`, html);
 }
 const guides = ['build-strategy', 'ratings-and-scoring'].map(id => `<section><h2><a href="/${id}/">${escape(pageContent[id].title)}</a></h2><p>${escape(pageContent[id].sections[1][1])}</p></section>`).join('');
-emit('/', home + guides);
+emit('/', home + guides + '<section><h2><a href="/strategy-study/">Does the biggest rating make the best build?</a></h2><p>Read our reproducible strategy experiment with measured results, both extreme seven-pick comparisons and downloadable data.</p></section>');
 for (const [id, page] of Object.entries(pageContent)) {
   const owner = process.env.VITE_LEGAL_OWNER?.trim() || 'Andrew Yee';
   const email = process.env.VITE_CONTACT_EMAIL?.trim() || 'acyee25@gmail.com';
-  const body = `<main><a href="/">Back to game</a><h1>${escape(page.title)}</h1><p>Updated ${escape(page.updated ?? 'November 13, 2026')}</p>${page.sections.map(([heading, text]) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('')}${id === 'ratings-and-scoring' ? '<p>Enable JavaScript to use the interactive seven-trait calculator. The worked examples and methods below are readable without it.</p>' + renderToStaticMarkup(createElement(ScoringExamples)) + renderToStaticMarkup(createElement(ScoringSources)) : ''}<section><h2>Operator and contact</h2><p>${escape(owner)}</p><a href="mailto:${escape(email)}">${escape(email)}</a></section></main>`;
+  const body = `<main><a href="/">Back to game</a><h1>${escape(page.title)}</h1><p>Updated ${escape(page.updated ?? 'November 13, 2026')}</p>${page.sections.map(([heading, text]) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('')}${id === 'strategy-study' ? renderToStaticMarkup(createElement(StrategyStudy)) : ''}${id === 'ratings-and-scoring' ? '<p>Enable JavaScript to use the interactive seven-trait calculator. The worked examples and methods below are readable without it.</p>' + renderToStaticMarkup(createElement(ScoringExamples)) + renderToStaticMarkup(createElement(ScoringSources)) : ''}<section><h2>Operator and contact</h2><p>${escape(owner)}</p><a href="mailto:${escape(email)}">${escape(email)}</a></section></main>`;
   emit(`/${id}/`, body, `${page.title} | Build a 99`, descriptions[id]);
 }
 const paths = ['/', ...Object.keys(pageContent).map((id) => `/${id}/`)];

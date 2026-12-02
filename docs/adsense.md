@@ -64,3 +64,32 @@ collect genuine user feedback, and make substantive improvements before another 
 Do not fabricate audience numbers, endorsements or author experience, or add repetitive
 articles solely to increase page count. Ad-unit and consent configuration remain separate
 from eligibility.
+
+## December 2 original strategy study
+
+`/strategy-study/` publishes 8,000 paired comparisons from 16,000 legal bot builds.
+Both strategies see the same seven franchise draws with ratings visible and no rerolls.
+The page contains all eight position/league groups, explicit tie rules, the greatest
+advantage and disadvantage, and interpretation of both sequences. Downloadable CSV
+contains every paired outcome. The JSON contains the summary, input hash and full replays.
+This new report is ad-free and does not expand the placement allowlist.
+
+To rerun the published experiment at its historical Git revision:
+
+```sh
+npm ci
+npm run study:reproduce
+```
+
+`npm run verify:study` reconciles the published raw data, summaries and replays in every
+production build. A dated study is not silently invalidated or rewritten by later roster
+updates. To publish a new study on new inputs, run `npm run study:generate -- --date=YYYY-MM-DD`,
+review the findings and narrative against the new replays, then run `npm run study:reproduce`
+and update the page's publication date before committing. Do not assume a strategy improved
+when its sample results did not. Reproduction rejects a source/input hash mismatch; use the
+report's historical revision to reproduce an older study.
+
+This is substantive original analysis, not evidence of AdSense approval. The site remains
+subject to Google's review and separate account/ad-unit/consent setup. Do not fabricate
+traffic or testimonials, copy articles, promise eligibility, or add repetitive pages to
+reach an arbitrary page-count target.

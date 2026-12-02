@@ -3,6 +3,7 @@ import { ArticleAd } from './AdLayout';
 import { ScoringExamples } from './ScoringExamples';
 import { ScoringLab } from './ScoringLab';
 import { ScoringSources } from './ScoringSources';
+import { StrategyStudy } from './StrategyStudy';
 
 import { legalOwner, legalReady, contactEmail, validEmail } from '../lib/legal';
 
@@ -29,9 +30,10 @@ export function LegalPage({ page }: { page: string }) {
     {article.sections.map(([title, text]) => <section key={title} className="mt-6">
       <h2 className="text-xl font-semibold">{title}</h2><p className="mt-2 leading-relaxed">{text}</p>
     </section>)}
+    {page === 'strategy-study' && <StrategyStudy />}
     {page === 'ratings-and-scoring' && <><ScoringLab /><ScoringExamples /><ScoringSources /></>}
     {page === 'build-strategy' && <p className="mt-6 leading-relaxed">Want to check a decision against the formula? <a className="text-hazard underline" href="/ratings-and-scoring/#worked-examples">Compare worked trait sheets</a>, then <a className="text-hazard underline" href="/ratings-and-scoring/#scoring-lab">try your own seven ratings in the scoring lab</a>.</p>}
-    <nav aria-label="Related guides" className="mt-8 flex flex-wrap gap-4 text-hazard underline"><a href="/how-to-play/">How to Play</a><a href="/build-strategy/">Build Strategy</a><a href="/ratings-and-scoring/">Ratings &amp; Scoring</a></nav>
+    <nav aria-label="Related guides" className="mt-8 flex flex-wrap gap-4 text-hazard underline"><a href="/how-to-play/">How to Play</a><a href="/build-strategy/">Build Strategy</a><a href="/strategy-study/">Strategy Study</a><a href="/ratings-and-scoring/">Ratings &amp; Scoring</a></nav>
     <ArticleAd key={page} />
     <section className="mt-8 border-t border-white/20 pt-5">
       <h2 className="text-xl font-semibold">Operator and contact</h2>

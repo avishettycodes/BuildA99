@@ -13,7 +13,7 @@ for (const origin of ['http://builda99.com', 'http://www.builda99.com', 'https:/
   assert.equal(response.headers.get('location'), 'https://builda99.com/ratings-and-scoring/?source=review');
 }
 assert.equal(assetRequests.length, 0, 'Canonical redirects should happen before asset lookup');
-assert.equal((await worker.fetch(new Request('https://builda99.com/ratings-and-scoring/'), env)).status, 200);
+for (const path of ['/ratings-and-scoring/', '/strategy-study/', '/strategy-study.json', '/strategy-study.csv']) assert.equal((await worker.fetch(new Request(`https://builda99.com${path}`), env)).status, 200);
 assert.equal((await worker.fetch(new Request('https://builda99.com/missing/'), env)).status, 404);
 const preview = await worker.fetch(new Request('https://builda99.acyee25.workers.dev/'), env);
 assert.equal(preview.status, 200, 'Do not redirect preview domains to production');

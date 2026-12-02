@@ -908,11 +908,12 @@ and robots.txt. Page content is shared with the React views in
 Vite, including on `build:only` and `build:sites`.
 
 After deploying, submit `https://builda99.com/sitemap.xml` in Google Search Console
-and inspect the home page and `/how-to-play/` using URL Inspection. In Cloudflare,
-redirect the `www` hostname to the same path/query on `https://builda99.com` with
-HTTP 301. Keep the Worker preview hostname out of search using a hostname-scoped
-`X-Robots-Tag: noindex` response rule. These account settings are separate from the
-repository. Confirm unknown URLs return HTTP 404 with the generated `404.html`.
+and inspect the home page and `/how-to-play/` using URL Inspection. The production
+Worker permanently redirects HTTP and the `www` hostname to the same path/query on
+`https://builda99.com` with HTTP 308. `npm run verify:routing` checks these redirects.
+Keep the Worker preview hostname out of search using a hostname-scoped
+`X-Robots-Tag: noindex` response rule in the Cloudflare account. Confirm unknown URLs
+return HTTP 404 with the generated `404.html`.
 
 
 ## October 22, 2026 data refresh

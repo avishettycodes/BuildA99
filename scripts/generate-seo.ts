@@ -11,6 +11,7 @@ const origin = 'https://builda99.com';
 const template = readFileSync('dist/index.html', 'utf8');
 const escape = (value: string) => value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const links = Object.entries(pageContent).map(([id, page]) => `<a href="/${id}/">${escape(page.title)}</a>`).join(' · ');
+const loading = '<div data-app-loading role="status" aria-label="Loading Build a 99"><div><img src="/favicon.svg" alt="" width="64" height="64"><strong>Build a 99</strong><p>Loading…</p></div></div>';
 const descriptions: Record<string, string> = {
   'strategy-study': 'An original 8,000-pair strategy experiment using legal game builds, with measured results, complete pick comparisons and downloadable data.',
   'build-strategy': 'Plan your seven picks in Build a 99: protect weak traits, manage rerolls and adapt to daily challenges.',
@@ -46,7 +47,7 @@ function emit(path: string, body: string, title?: string, description?: string) 
     description, isPartOf: { '@id': `${origin}/#website` }, inLanguage: 'en',
   };
   html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root"><div data-initial-content>${body}<footer><nav aria-label="Site information">${links}</nav></footer></div></div>`);
+    .replace('<div id="root"></div>', `<div id="root">${loading}</div><div data-initial-content><p data-boot-notice>The interactive view could not load. <a href="">Reload this page</a> or continue with the content below.</p>${body}<footer><nav aria-label="Site information">${links}</nav></footer></div>`);
   const directory = `dist${path}`;
   mkdirSync(directory, { recursive: true });
   writeFileSync(`${directory}index.html`, html);

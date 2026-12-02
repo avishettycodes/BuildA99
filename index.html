@@ -9,11 +9,47 @@
     <meta name="theme-color" content="#06090b" />
     <style>
       html { background: #06090b; color: #f3f5f6; }
-      html[data-theme="light"] { background: #f3f5f6; color: #06090b; }
-
+      html[data-theme="light"] { background: #f3f5f6; color: #06090b; --fallback-link: #675100; }
+      /* This must be inline and precede the body: the fallback must never paint
+         while the JavaScript application is starting. No-JS readers still see it. */
+      html:not([data-app-boot]) #root,
+      html[data-app-boot="fallback"] #root { display: none; }
+      html[data-app-boot="pending"] [data-initial-content],
+      html[data-app-boot="ready"] [data-initial-content] { display: none; }
+      [data-app-loading] { display: none; }
+      html[data-app-boot="pending"] [data-app-loading] {
+        display: grid; min-height: 100svh; place-items: center;
+        padding: 24px; text-align: center; font: 16px/1.5 system-ui, sans-serif;
+      }
+      [data-app-loading] img { display: block; width: 64px; height: 64px; margin: 0 auto 12px; }
+      [data-app-loading] strong { font-size: 24px; }
+      [data-app-loading] p { margin: 8px 0 0; }
+      [data-initial-content] { max-width: 880px; margin: 0 auto; padding: 24px; font: 16px/1.65 system-ui, sans-serif; }
+      [data-initial-content] h1 { font-size: 30px; line-height: 1.2; margin: 24px 0 16px; }
+      [data-initial-content] h2 { font-size: 23px; margin: 28px 0 12px; }
+      [data-initial-content] p { margin: 12px 0; }
+      [data-initial-content] a { color: var(--fallback-link, #ffd400); text-decoration: underline; }
+      [data-initial-content] footer { margin-top: 32px; }
+      [data-boot-notice] { display: none; }
+      html[data-app-boot="fallback"] [data-boot-notice] { display: block; }
     </style>
     <script>
-      document.documentElement.dataset.js = 'true';
+      (function () {
+        var html = document.documentElement;
+        html.dataset.appBoot = 'pending';
+        function fallback() {
+          if (html.dataset.appBoot === 'pending') html.dataset.appBoot = 'fallback';
+        }
+        function failed(event) {
+          if (event.error || event.target instanceof HTMLScriptElement) fallback();
+        }
+        var timeout = setTimeout(fallback, 10000);
+        window.addEventListener('error', failed, true);
+        document.addEventListener('builda99:ready', function () {
+          clearTimeout(timeout);
+          window.removeEventListener('error', failed, true);
+        }, { once: true });
+      })();
       try {
         if (localStorage.getItem('builda99.theme') === 'light') {
           document.documentElement.dataset.theme = 'light';

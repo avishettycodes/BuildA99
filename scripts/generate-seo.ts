@@ -15,6 +15,7 @@ const descriptions: Record<string, string> = {
   'strategy-study': 'An original 8,000-pair strategy experiment using legal game builds, with measured results, complete pick comparisons and downloadable data.',
   'build-strategy': 'Plan your seven picks in Build a 99: protect weak traits, manage rerolls and adapt to daily challenges.',
   'ratings-and-scoring': 'Calculate overall with the Build a 99 scoring lab, compare worked examples for all four positions and inspect positional weights and source methods.',
+  updates: 'Read dated Build a 99 roster, research and scoring-tool updates, inspect implementation records and learn how to report a correction.',
   about: 'Learn about Build a 99, an independent football player builder with curated pools and fictional careers.',
   'how-to-play': 'Learn how to play Build a 99: spin for a team, choose player traits, use rerolls and simulate a career in daily challenges or free play.',
   'privacy-policy': 'Read how Build a 99 handles browser saves, advertising and contact information, plus your privacy choices.',
@@ -55,7 +56,7 @@ emit('/', home + guides + '<section><h2><a href="/strategy-study/">Does the bigg
 for (const [id, page] of Object.entries(pageContent)) {
   const owner = businessName;
   const email = businessEmail;
-  const body = `<main><a href="/">Back to game</a><h1>${escape(page.title)}</h1><p>Updated ${escape(page.updated ?? 'November 13, 2026')}</p>${page.sections.map(([heading, text]) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('')}${id === 'strategy-study' ? renderToStaticMarkup(createElement(StrategyStudy)) : ''}${id === 'ratings-and-scoring' ? '<p>Enable JavaScript to use the interactive seven-trait calculator. The worked examples and methods below are readable without it.</p>' + renderToStaticMarkup(createElement(ScoringExamples)) + renderToStaticMarkup(createElement(ScoringSources)) : ''}<section><h2>Operator and contact</h2><p>${escape(owner)}</p><a href="mailto:${escape(email)}">${escape(email)}</a></section></main>`;
+  const body = `<main><a href="/">Back to game</a><h1>${escape(page.title)}</h1><p>Updated ${escape(page.updated ?? 'November 13, 2026')}</p>${page.sections.map(([heading, text]) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('')}${page.references ? '<section><h2>Source records and related tools</h2><ul>' + page.references.map(([label, href]) => `<li><a href="${escape(href)}">${escape(label)}</a></li>`).join('') + '</ul></section>' : ''}${id === 'strategy-study' ? renderToStaticMarkup(createElement(StrategyStudy)) : ''}${id === 'ratings-and-scoring' ? '<p>Enable JavaScript to use the interactive seven-trait calculator. The worked examples and methods below are readable without it.</p>' + renderToStaticMarkup(createElement(ScoringExamples)) + renderToStaticMarkup(createElement(ScoringSources)) : ''}<section><h2>Operator and contact</h2><p>${escape(owner)}</p><a href="mailto:${escape(email)}">${escape(email)}</a></section></main>`;
   emit(`/${id}/`, body, `${page.title} | Build a 99`, descriptions[id]);
 }
 const paths = ['/', ...Object.keys(pageContent).map((id) => `/${id}/`)];

@@ -33,6 +33,10 @@ export function LegalPage({ page }: { page: string }) {
     {page === 'strategy-study' && <StrategyStudy />}
     {page === 'ratings-and-scoring' && <><ScoringLab /><ScoringExamples /><ScoringSources /></>}
     {page === 'build-strategy' && <p className="mt-6 leading-relaxed">Want to check a decision against the formula? <a className="text-hazard underline" href="/ratings-and-scoring/#worked-examples">Compare worked trait sheets</a>, then <a className="text-hazard underline" href="/ratings-and-scoring/#scoring-lab">try your own seven ratings in the scoring lab</a>.</p>}
+    {article.references && <section className="mt-8">
+      <h2 className="text-xl font-semibold">Source records and related tools</h2>
+      <ul className="mt-3 space-y-2">{article.references.map(([label, href]) => <li key={href}><a href={href} className="text-hazard underline">{label}</a></li>)}</ul>
+    </section>}
     <nav aria-label="Related guides" className="mt-8 flex flex-wrap gap-4 text-hazard underline"><a href="/how-to-play/">How to Play</a><a href="/build-strategy/">Build Strategy</a><a href="/strategy-study/">Strategy Study</a><a href="/ratings-and-scoring/">Ratings &amp; Scoring</a></nav>
     <ArticleAd key={page} />
     <section className="mt-8 border-t border-white/20 pt-5">

@@ -1,5 +1,5 @@
 /** Serve known static pages and return a real 404 for unknown document URLs. */
-const pages = new Set(['/', '/how-to-play/', '/build-strategy/', '/strategy-study/', '/ratings-and-scoring/', '/about/', '/privacy-policy/', '/cookie-policy/', '/terms-of-use/', '/contact/']);
+const pages = new Set(['/', '/how-to-play/', '/build-strategy/', '/strategy-study/', '/ratings-and-scoring/', '/about/', '/updates/', '/privacy-policy/', '/cookie-policy/', '/terms-of-use/', '/contact/']);
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);

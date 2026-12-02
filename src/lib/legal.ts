@@ -6,6 +6,7 @@ export const LEGAL_LINKS = [
   ['strategy-study', 'Strategy Study'],
   ['ratings-and-scoring', 'Ratings & Scoring'],
   ['about', 'About'],
+  ['updates', 'Site Updates'],
   ['privacy-policy', 'Privacy Policy'],
   ['cookie-policy', 'Cookie Policy'],
   ['terms-of-use', 'Terms of Use'],

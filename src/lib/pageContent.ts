@@ -1,4 +1,4 @@
-export const pageContent: Record<string, { title: string; updated?: string; sections: [string, string][] }> = {
+export const pageContent: Record<string, { title: string; updated?: string; references?: [string, string][]; sections: [string, string][] }> = {
   'how-to-play': {
     title: 'How to Play',
     sections: [
@@ -7,6 +7,27 @@ export const pageContent: Record<string, { title: string; updated?: string; sect
       ['Daily challenges', 'Tuesday and Friday ask you to finish at or below a low overall target. The other five days ask you to beat a career yardage target; a yardage tie does not win. Targets are game goals, not the featured player’s real statistics. You get one Normal attempt per league per local calendar day. Abandoning a daily uses that attempt. Finishing either league counts toward your completion streak; winning counts toward your win streak. Both count each date only once.'],
       ['Save and share', 'Name a finished player to save it in YOUR BUILDS on this browser. Your leaderboard and personal bests are local to this device. Clearing browser data can erase them. Unnamed and unfinished runs are discarded when you leave or reload the page. Use the share and download controls to export your result. Returning to the menu asks before clearing your active run.'],
       ['For fun', 'This is a fictional football simulation. Game ratings and career results are not scouting advice, real predictions, betting advice, or official league statistics. There are no entry fees or cash prizes in this version.'],
+    ],
+  },
+  updates: {
+    title: 'Site Updates and Rating Corrections',
+    updated: 'December 2, 2026',
+    sections: [
+      ['December 2, 2026: published strategy research', 'Published a dated experiment comparing two picking strategies across 8,000 paired franchise sequences. The report includes all eight position/league groups, both extreme seven-pick comparisons and the complete paired results as CSV. A second execution reproduced every summary and replay exactly. The study is historical; future roster changes do not silently rewrite its findings.'],
+      ['December 2, 2026: clearer business contact and page routing', 'Public contact details now use Build a 99 and builda99support@gmail.com. HTTP and www requests redirect to the same path and query on the HTTPS business domain. Unknown pages return an actual 404 response. Public Worker preview addresses are disabled.'],
+      ['November 27, 2026: Current roster and rating snapshot', 'Refreshed the Current dataset and its dated source fixture. The game displays the snapshot date in Free Play. Current is a fixed data release, not a live roster feed; later transactions can differ from the available cards until another update is published.'],
+      ['November 22, 2026: scoring lab and dataset refresh', 'Added a seven-trait calculator using the same overall function as the game, plus worked examples for all four positions. The guide explains positional weights and weak-link scoring, and links to the rating transformations. A separate Current roster and rating refresh was published that day.'],
+      ['November 19, 2026: Current dataset refresh', 'Published another dated roster and rating snapshot. Source fixtures remain in the project history so older releases can be inspected rather than presented as current data.'],
+      ['How to report a correction', 'Email builda99support@gmail.com with the league, position, franchise, player and trait involved. For an overall calculation, include all seven ratings. For a roster issue, include a dated source link and describe the roster status. Do not send passwords or private information.'],
+      ['How to read the ratings', 'All-Time cards contain subjective game ratings. Current cards use a documented source model with derived categories, audited leader overrides and estimates where source inputs are unavailable. A disagreement about a subjective rating is different from a roster error or a formula bug. The scoring guide and dated fixtures make those differences inspectable.'],
+    ],
+    references: [
+      ['Strategy study and downloadable results', '/strategy-study/'],
+      ['Scoring lab and calculation method', '/ratings-and-scoring/'],
+      ['December 2 study implementation', 'https://github.com/avishettycodes/BuildA99/commit/0229ad3'],
+      ['November 27 dataset changes', 'https://github.com/avishettycodes/BuildA99/commit/0e96a1d'],
+      ['November 22 dataset changes', 'https://github.com/avishettycodes/BuildA99/commit/197cff4'],
+      ['November 19 dataset changes', 'https://github.com/avishettycodes/BuildA99/commit/c809389'],
     ],
   },
   'strategy-study': {

@@ -16,6 +16,6 @@ export function PublisherIntro() {
       <h3 className="font-display text-2xl uppercase"><a className="text-hazard underline" href="/strategy-study/">Does the biggest rating make the best build?</a></h3>
       <p className="mt-3 leading-relaxed">We compared two strategies over {strategyStudy.totalPairs.toLocaleString('en-US')} identical franchise sequences. Forecasting the finished sheet scored higher in {studyTotals.higher.toLocaleString('en-US')} pairs and lower in {studyTotals.lower.toLocaleString('en-US')}. Read the measured results, inspect both extreme seven-pick runs and download the data.</p>
     </article>
-    <p className="mt-6 leading-relaxed">New to the game? <a className="text-hazard underline" href="/how-to-play/">Read the rules</a> for daily attempts, rerolls and saving your player. <a className="text-hazard underline" href="/about/">Learn about the project</a> or <a className="text-hazard underline" href="/contact/">send feedback</a> if something needs attention.</p>
+    <p className="mt-6 leading-relaxed">New to the game? <a className="text-hazard underline" href="/how-to-play/">Read the rules</a> for daily attempts, rerolls and saving your player. <a className="text-hazard underline" href="/about/">Learn about the project</a>, <a className="text-hazard underline" href="/updates/">read the dated site updates</a> or <a className="text-hazard underline" href="/contact/">send feedback</a> if something needs attention.</p>
   </section>;
 }

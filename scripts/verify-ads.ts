@@ -11,7 +11,7 @@ for (const page of ['build-strategy', 'ratings-and-scoring']) {
   assert(!canShowArticleAd(`/${page}/`, '?debug', ''));
   assert(!canShowArticleAd(`/${page}/`, '', '#privacy-policy'));
 }
-for (const path of ['/strategy-study/', '/', '/404.html', '/missing/', '/how-to-play/', '/privacy-policy/', '/cookie-policy/', '/terms-of-use/', '/contact/', '/about/']) {
+for (const path of ['/updates/', '/strategy-study/', '/', '/404.html', '/missing/', '/how-to-play/', '/privacy-policy/', '/cookie-policy/', '/terms-of-use/', '/contact/', '/about/']) {
   assert(!canShowArticleAd(path, '', ''));
 }
 for (const path of ['index.html', '404.html', ...Object.keys(pageContent).map(id => `${id}/index.html`)]) {

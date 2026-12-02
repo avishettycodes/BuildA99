@@ -911,9 +911,9 @@ After deploying, submit `https://builda99.com/sitemap.xml` in Google Search Cons
 and inspect the home page and `/how-to-play/` using URL Inspection. The production
 Worker permanently redirects HTTP and the `www` hostname to the same path/query on
 `https://builda99.com` with HTTP 308. `npm run verify:routing` checks these redirects.
-Keep the Worker preview hostname out of search using a hostname-scoped
-`X-Robots-Tag: noindex` response rule in the Cloudflare account. Confirm unknown URLs
-return HTTP 404 with the generated `404.html`.
+Public workers.dev and version-preview addresses are disabled in `wrangler.jsonc`;
+production uses the business domain. Confirm unknown URLs return HTTP 404 with the
+generated `404.html`.
 
 
 ## October 22, 2026 data refresh

@@ -44,6 +44,7 @@ export const pageContent: Record<string, { title: string; updated?: string; sect
   },
   about: {
     title: 'About Build a 99',
+    updated: 'December 2, 2026',
     sections: [
       ['A football decision game', 'Build a 99 asks a simple question: which single skill would you take from a player if you had to build someone new? A run combines seven traits from franchise pools, then simulates the career of the player you assembled. The challenge comes from choosing which skills to secure early and which to leave for a later spin.'],
       ['What we make', 'The project combines original game rules, a positional scoring model, curated player pools and fictional career reports. All-Time ratings express the game’s own judgments. Current ratings use a documented source model with game-specific adjustments. The strategy and scoring guides explain how those decisions affect play.'],
@@ -53,7 +54,7 @@ export const pageContent: Record<string, { title: string; updated?: string; sect
   },
   'privacy-policy': {
     title: 'Privacy Policy',
-    updated: 'November 22, 2026',
+    updated: 'December 2, 2026',
     sections: [
       ['Scope', 'This notice describes the current Build a 99 game. It does not cover external sites you choose to open. The operator and contact details appear below.'],
       ['Data on your device', 'The game stores your active run, player names you enter, saved builds, results, daily attempts, streak history, and preferences in this browser. The game does not upload these saves to a game account or a public leaderboard. Please use a fictional player name rather than personal or sensitive information.'],
@@ -68,7 +69,7 @@ export const pageContent: Record<string, { title: string; updated?: string; sect
   },
   'cookie-policy': {
     title: 'Cookie and Browser Storage Policy',
-    updated: 'November 22, 2026',
+    updated: 'December 2, 2026',
     sections: [
       ['What this game uses', 'The game code itself does not set HTTP cookies. It uses localStorage, which saves information in your browser between visits. Storage rules can apply to localStorage as well as cookies. If advertising is enabled, Google AdSense and its partners may use cookies as described under Advertising below. Hosting infrastructure may separately process technical requests.'],
       ['Active run and preferences', 'megatron.run.v1 stores session bookkeeping, setup, and sound preference. A new page load discards the previous run and records an unfinished daily as abandoned. builda99.theme stores your selected appearance. builda99.menu stores your selected menu section. The older “megatron” key names remain so existing players do not lose their saves.'],
@@ -80,6 +81,7 @@ export const pageContent: Record<string, { title: string; updated?: string; sect
   },
   'terms-of-use': {
     title: 'Terms of Use',
+    updated: 'December 2, 2026',
     sections: [
       ['About the service', 'Build a 99 is a free entertainment game. These terms describe permitted use of the game. If you do not agree, please do not use it. If you are not old enough to agree to terms where you live, ask a parent or guardian to review them with you.'],
       ['Independent fan project', 'Build a 99 is not affiliated with, sponsored by, or endorsed by the NFL, NFLPA, any team, any player, EA SPORTS, or Madden NFL. Names and team references identify the subjects of the game. Third-party names, marks, and other rights remain with their respective owners.'],
@@ -92,6 +94,7 @@ export const pageContent: Record<string, { title: string; updated?: string; sect
   },
   contact: {
     title: 'Contact Us',
+    updated: 'December 2, 2026',
     sections: [
       ['Get in touch', 'For support, privacy requests, accessibility issues, or rights concerns, use the operator contact below. Include the relevant page and a description of the issue. Do not send passwords, payment details, or other sensitive information.'],
       ['Rights concerns', 'If you believe content infringes your rights, identify the content, explain your relationship to the rights holder, and provide a way to contact you. A non-affiliation disclaimer does not replace permission where permission is required.'],

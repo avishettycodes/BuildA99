@@ -5,6 +5,7 @@ import { ScoringExamples } from '../src/components/ScoringExamples';
 import { ScoringSources } from '../src/components/ScoringSources';
 import { StrategyStudy } from '../src/components/StrategyStudy';
 import { pageContent } from '../src/lib/pageContent';
+import { businessName, businessEmail } from '../src/lib/siteIdentity';
 
 const origin = 'https://builda99.com';
 const template = readFileSync('dist/index.html', 'utf8');
@@ -52,8 +53,8 @@ function emit(path: string, body: string, title?: string, description?: string) 
 const guides = ['build-strategy', 'ratings-and-scoring'].map(id => `<section><h2><a href="/${id}/">${escape(pageContent[id].title)}</a></h2><p>${escape(pageContent[id].sections[1][1])}</p></section>`).join('');
 emit('/', home + guides + '<section><h2><a href="/strategy-study/">Does the biggest rating make the best build?</a></h2><p>Read our reproducible strategy experiment with measured results, both extreme seven-pick comparisons and downloadable data.</p></section>');
 for (const [id, page] of Object.entries(pageContent)) {
-  const owner = process.env.VITE_LEGAL_OWNER?.trim() || 'Andrew Yee';
-  const email = process.env.VITE_CONTACT_EMAIL?.trim() || 'acyee25@gmail.com';
+  const owner = businessName;
+  const email = businessEmail;
   const body = `<main><a href="/">Back to game</a><h1>${escape(page.title)}</h1><p>Updated ${escape(page.updated ?? 'November 13, 2026')}</p>${page.sections.map(([heading, text]) => `<section><h2>${escape(heading)}</h2><p>${escape(text)}</p></section>`).join('')}${id === 'strategy-study' ? renderToStaticMarkup(createElement(StrategyStudy)) : ''}${id === 'ratings-and-scoring' ? '<p>Enable JavaScript to use the interactive seven-trait calculator. The worked examples and methods below are readable without it.</p>' + renderToStaticMarkup(createElement(ScoringExamples)) + renderToStaticMarkup(createElement(ScoringSources)) : ''}<section><h2>Operator and contact</h2><p>${escape(owner)}</p><a href="mailto:${escape(email)}">${escape(email)}</a></section></main>`;
   emit(`/${id}/`, body, `${page.title} | Build a 99`, descriptions[id]);
 }

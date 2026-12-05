@@ -24,14 +24,20 @@ if (!process.argv.includes('--rebaseline')) {
 const sourceDirectory = process.argv.slice(2).find((arg) => arg !== '--rebaseline');
 if (!sourceDirectory) throw new Error('Pass the directory containing downloaded EA ratings HTML.');
 
-const SNAPSHOT_DATE = '2026-11-27';
+const SNAPSHOT_DATE = '2026-12-05';
 const rosterAudit: unknown[] = [];
-const previousFixture = JSON.parse(fs.readFileSync(path.resolve('scripts/fixtures/current-2026-11-22.json'), 'utf8')) as { players: CurrentRatingSource[]; estimatedPlayers: string[] };
+const previousFixture = JSON.parse(fs.readFileSync(path.resolve('scripts/fixtures/current-2026-11-27.json'), 'utf8')) as { players: CurrentRatingSource[]; estimatedPlayers: string[] };
 const previousSources = new Map(previousFixture.players.map((player) => [player.id, player]));
 const carriedForwardPlayers: string[] = [];
 const ratingIterations = new Set<string>();
 const ESPN_TEAM_IDS: Record<string, string> = { was: 'wsh' };
 const POSITIONS = ['QB', 'RB', 'WR', 'TE'] as const;
+// ESPN incorrectly lists the historical player as active. The club roster resolves it.
+const VERIFIED_ROSTER_EXCLUSIONS = [{
+  name: 'Billy Kilmer', teamId: 'was',
+  reason: 'Erroneous ESPN active listing for the historical player born in 1939; absent from the official club roster.',
+  source: 'https://www.commanders.com/team/players-roster/',
+}];
 
 const normalizeName = (name: string) => name
   .normalize('NFKD')
@@ -105,6 +111,8 @@ type EspnDepthChart = {
 type EspnBio = {
   id?: string;
   fullName: string;
+  age?: number;
+  dateOfBirth?: string;
   height?: number;
   weight?: number;
   experience?: { years?: number };
@@ -167,7 +175,7 @@ for (const filename of fs.readdirSync(sourceDirectory).filter((name) => name.end
   }
 }
 
-if (ratingIterations.size !== 1 || !ratingIterations.has('Week 11 Ratings')) throw new Error(`Expected complete Week 11 ratings, got ${[...ratingIterations]}`);
+if (ratingIterations.size !== 1 || !ratingIterations.has('Week 12 Ratings')) throw new Error(`Expected complete Week 12 ratings, got ${[...ratingIterations]}`);
 
 const oldByName = new Map(CURRENT_BASE.map((player) => [normalizeName(player.name), player]));
 const usedIds = new Set<string>();
@@ -235,10 +243,11 @@ for (const team of TEAMS) {
 
   // Full roster membership preserves injured players, unlike depth charts alone.
   const rosterPlayers = (roster.athletes ?? []).flatMap((group) => group.items ?? []);
-  rosterAudit.push({ teamId: team.id, timestamp: roster.timestamp, players: rosterPlayers.filter((athlete) => POSITIONS.includes(athlete.position?.abbreviation as Position)).map((athlete) => ({ name: athlete.fullName, position: athlete.position?.abbreviation, status: athlete.status })) });
+  rosterAudit.push({ teamId: team.id, timestamp: roster.timestamp, players: rosterPlayers.filter((athlete) => POSITIONS.includes(athlete.position?.abbreviation as Position)).map((athlete) => ({ name: athlete.fullName, position: athlete.position?.abbreviation, status: athlete.status, age: athlete.age, dateOfBirth: athlete.dateOfBirth })) });
   for (const athlete of rosterPlayers) {
     const position = athlete.position?.abbreviation as Position;
     if (!POSITIONS.includes(position)) continue;
+    if (VERIFIED_ROSTER_EXCLUSIONS.some((entry) => entry.teamId === team.id && entry.name === athlete.fullName)) continue;
     if (/practice|squad|inactive|free.agent|retired/i.test(athlete.status?.type ?? '')) continue;
     const room = (chart.depthchart ?? []).flatMap((group) => Object.values(group.positions ?? {}))
       .find((room) => room.position?.abbreviation === position);
@@ -404,8 +413,8 @@ for (const position of POSITIONS) {
   const content = `import type { Player } from '../types';
 
 /**
- * 2026 Week 12 offensive rosters as of November 27. Ratings are generated from
- * EA SPORTS Madden NFL 27 Week 11 ratings, the latest official update on this date.
+ * 2026 Week 13 offensive rosters as of December 5. Ratings are generated from
+ * EA SPORTS Madden NFL 27 Week 12 ratings, the latest official update on this date.
  *
  * Row format:
  *   [id, name, years, blurb, ${ABBR[position].join(', ')}]
@@ -434,9 +443,9 @@ export const ${exportNames[position]}: Player[] = Object.entries(POOLS).flatMap(
 
 const fixture = {
   season: 2026,
-  week: 12,
+  week: 13,
   snapshotDate: SNAPSHOT_DATE,
-  ratingSource: 'EA SPORTS Madden NFL 27 Week 11 ratings (latest published as of November 27, 2026)',
+  ratingSource: 'EA SPORTS Madden NFL 27 Week 12 ratings (latest published as of December 5, 2026)',
   ratingSourceUrl: 'https://www.ea.com/games/madden-nfl/ratings',
   rosterSources: [
     'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team}/roster',
@@ -444,17 +453,17 @@ const fixture = {
   ],
   rosterSourceTimestamp: latestEspnTimestamp,
   rosterAudit,
-  eligibility: 'Offensive roster as of November 27, 2026; includes injured reserve; excludes practice squad and unsigned players',
-  ratingMethod: 'Official EA Week 11 ratings retrieved November 27; prior sourced ratings retained when absent from EA search; conservative position-and-depth estimates only when no sourced rating exists',
+  eligibility: 'Offensive roster as of December 5, 2026; includes injured reserve; excludes practice squad and unsigned players',
+  ratingMethod: 'Official EA Week 12 ratings retrieved December 5; prior sourced ratings retained when absent from EA search; conservative position-and-depth estimates only when no sourced rating exists',
   estimatedPlayers,
   carriedForwardPlayers,
   ratingIterations: [...ratingIterations],
-  explicitExclusions: [],
+  explicitExclusions: VERIFIED_ROSTER_EXCLUSIONS,
   players: sources,
 };
 
 fs.writeFileSync(
-  path.resolve('scripts/fixtures/current-2026-11-27.json'),
+  path.resolve('scripts/fixtures/current-2026-12-05.json'),
   `${JSON.stringify(fixture, null, 2)}\n`,
 );
 

@@ -1,5 +1,5 @@
 /**
- * Locks the current-mode roster and every displayed attribute to the audited November 27
+ * Locks the current-mode roster and every displayed attribute to the audited December 5
  * source snapshot. Roster changes require a deliberate fixture refresh; rating drift from
  * a hand edit fails immediately.
  */
@@ -18,13 +18,13 @@ type Fixture = {
   season: number;
   week: number;
   snapshotDate: string;
-  explicitExclusions: { name: string; reason: string }[];
+  explicitExclusions: { name: string; reason: string; teamId?: string; source?: string }[];
   rosterAudit: { teamId: string; players: { name: string; position: string; status?: { type?: string } }[] }[];
   players: CurrentRatingSource[];
 };
 
 const fixture = JSON.parse(
-  fs.readFileSync(new URL('./fixtures/current-2026-11-27.json', import.meta.url), 'utf8'),
+  fs.readFileSync(new URL('./fixtures/current-2026-12-05.json', import.meta.url), 'utf8'),
 ) as Fixture;
 const players = ROSTERS.current;
 const expectedRatings = calculateCurrentRatings(fixture.players);
@@ -36,7 +36,8 @@ const errors: string[] = [];
 if (new Set(fixture.rosterAudit.map((team) => team.teamId)).size !== 32) errors.push('Roster audit must cover 32 teams');
 for (const team of fixture.rosterAudit) {
   for (const athlete of team.players) {
-    const eligible = !/practice|squad|inactive|free.agent|retired/i.test(athlete.status?.type ?? '');
+    const eligible = !/practice|squad|inactive|free.agent|retired/i.test(athlete.status?.type ?? '')
+      && !fixture.explicitExclusions.some((entry) => entry.name === athlete.name && entry.teamId === team.teamId && /^https:\/\//.test(entry.source ?? ''));
     const matches = fixture.players.filter((player) => player.teamId === team.teamId && player.name === athlete.name && player.position === athlete.position);
     if (matches.length !== (eligible ? 1 : 0)) errors.push(`Roster status mismatch: ${team.teamId} ${athlete.name}`);
   }
@@ -161,7 +162,7 @@ for (const position of ['QB', 'RB', 'WR', 'TE'] as const) {
 }
 
 console.log(`Current-mode source check — ${fixture.season} Week ${fixture.week} (${fixture.snapshotDate})`);
-console.log(`${players.length} active players, ${fixture.explicitExclusions.length} explicit reserve/PS exclusions`);
+console.log(`${players.length} active players, ${fixture.explicitExclusions.length} explicit source exclusions`);
 for (const [position, path] of playable99s) {
   if (!path) continue;
   console.log(

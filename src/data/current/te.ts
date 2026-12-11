@@ -1,8 +1,8 @@
 import type { Player } from '../types';
 
 /**
- * 2026 Week 13 offensive rosters as of December 5. Ratings are generated from
- * EA SPORTS Madden NFL 27 Week 12 ratings, the latest official update on this date.
+ * 2026 Week 14 offensive rosters as of December 11. Ratings are generated from
+ * EA SPORTS Madden NFL 27 Week 13 ratings, the latest official update on this date.
  *
  * Row format:
  *   [id, name, years, blurb, HND, BLK, SPD, RTE, YAC, TGH, SZE]
@@ -46,6 +46,7 @@ const POOLS: Record<string, Row[]> = {
   ],
   chi: [
     ['now-chi-carlson', 'Stephen Carlson', '2026–', 'Stephen Carlson: Princeton; 248 pounds, 83 toughness, CHI TE3.', 76, 69, 78, 56, 75, 75, 75],
+    ['now-chi-ismail', 'Qadir Ismail', '2026–', 'Qadir Ismail: Samford; 245 pounds, 74 toughness, CHI TE6.', 64, 59, 70, 54, 64, 72, 76],
     ['now-chi-loveland', 'Colston Loveland', '2025–', 'Tenth overall pick who was the best route runner in his draft.', 88, 78, 86, 84, 82, 91, 78],
     ['now-chi-wilson', 'Sam Roush', '2026–', 'Stanford blocker taken in the third round to do the work nobody claps for.', 75, 80, 82, 56, 77, 85, 85],
     ['now-chi-kalinic', 'Nikola Kalinic', '2026–', 'Nikola Kalinic: college ball; 248 pounds, 74 toughness, CHI TE6.', 64, 59, 70, 54, 64, 72, 74],
@@ -62,10 +63,10 @@ const POOLS: Record<string, Row[]> = {
   ],
   cle: [
     ['now-cle-fannin', 'Harold Fannin Jr.', '2025–', 'Set a college record for the position that had stood since the seventies.', 85, 76, 84, 81, 96, 92, 72],
-    ['now-cle-mitchellpaden', 'Zaire Mitchell-Paden', '2026–', 'Zaire Mitchell-Paden: Florida Atlantic; 257 pounds, 74 toughness, CLE TE6.', 64, 59, 70, 54, 64, 72, 78],
-    ['now-cle-ryan', 'Carsen Ryan', '2026–', 'Carsen Ryan: BYU; 255 pounds, 74 toughness, CLE TE6.', 64, 59, 70, 54, 64, 72, 74],
+    ['now-cle-mitchellpaden', 'Zaire Mitchell-Paden', '2026–', 'Zaire Mitchell-Paden: FAU; 257 pounds, 82 toughness, CLE TE4.', 74, 71, 75, 59, 67, 77, 81],
+    ['now-cle-ryan', 'Carsen Ryan', '2026–', 'Carsen Ryan: BYU; 255 pounds, 86 toughness, CLE TE3.', 80, 71, 82, 53, 82, 85, 77],
     ['now-cle-whiteheart', 'Blake Whiteheart', '2024–', 'Wake Forest tight end who has never caught a professional pass.', 75, 76, 82, 59, 83, 81, 75],
-    ['now-cle-royer', 'Joe Royer', '2026–', 'Joe Royer: Cincinnati; 247 pounds, 84 speed, CLE TE3.', 83, 69, 84, 65, 83, 84, 78],
+    ['now-cle-royer', 'Joe Royer', '2026–', 'Joe Royer: Cincinnati; 247 pounds, 84 speed, CLE TE5.', 83, 69, 84, 65, 83, 84, 78],
   ],
   dal: [
     ['now-dal-ferguson', 'Jake Ferguson', '2022–', 'Fourth round pick whose grandfather coached the Packers to a Super Bowl.', 86, 78, 81, 75, 88, 84, 75],
@@ -89,7 +90,7 @@ const POOLS: Record<string, Row[]> = {
   gb: [
     ['now-gb-kraft', 'Tucker Kraft', '2023–', 'Finishes every catch by lowering a shoulder into whoever arrives first.', 91, 80, 88, 87, 93, 88, 82],
     ['now-gb-redman', 'Mark Redman', '2026–', 'Six foot six out of San Diego State, and the hands are why he sticks.', 76, 69, 78, 60, 75, 85, 85],
-    ['now-gb-smith', 'Jonnu Smith', '2024–', 'Caught 88 passes at 29 after eight seasons of nobody knowing what he was.', 84, 73, 88, 71, 93, 88, 75],
+    ['now-gb-smith', 'Jonnu Smith', '2024–', 'Caught 88 passes at 29 after eight seasons of nobody knowing what he was.', 84, 73, 88, 66, 93, 88, 75],
     ['now-gb-musgrave', 'Luke Musgrave', '2023–', 'Luke Musgrave: Oregon State; 253 pounds, 89 speed, GB TE4.', 85, 76, 89, 71, 72, 80, 81],
     ['now-gb-whyle', 'Josh Whyle', '2023–', 'Blocks down on ends and turns up on kickoffs every single week.', 84, 76, 83, 63, 83, 79, 80],
     ['now-gb-yassmin', 'Thomas Yassmin', '2026–', 'Thomas Yassmin: Utah; 245 pounds, 74 toughness, GB TE6.', 64, 59, 70, 54, 64, 72, 73],
@@ -161,7 +162,7 @@ const POOLS: Record<string, Row[]> = {
   ne: [
     ['now-ne-henry', 'Hunter Henry', '2021–', 'Nine hundred yards at 30 for a team nobody expected anything from.', 95, 85, 85, 81, 77, 84, 79],
     ['now-ne-latu', 'Cameron Latu', '2026–', 'Was a pass rusher at Alabama until they moved him and he got drafted.', 76, 71, 80, 65, 80, 84, 76],
-    ['now-ne-westover', 'Eli Raridon', '2026–', 'Two knee reconstructions at Notre Dame, and he is still only 23 years old.', 82, 76, 85, 66, 80, 84, 78],
+    ['now-ne-westover', 'Eli Raridon', '2026–', 'Two knee reconstructions at Notre Dame, and he is still only 23 years old.', 82, 76, 85, 71, 80, 84, 78],
     ['now-ne-hill', 'Julian Hill', '2023–', 'Julian Hill: Campbell Univ.; 251 pounds, 87 toughness, NE TE4.', 74, 78, 83, 62, 82, 84, 77],
   ],
   no: [
@@ -173,8 +174,8 @@ const POOLS: Record<string, Row[]> = {
   ],
   nyg: [
     ['now-nyg-fidone', 'Thomas Fidone II', '2025–', 'Two ruined knees at Nebraska and somebody spent a late pick on him anyway.', 77, 69, 81, 66, 80, 79, 79],
-    ['now-nyg-johnson', 'Theo Johnson', '2024–', 'Fourth round pick with 4.57 speed at 259 pounds and a rebuilt foot.', 81, 78, 87, 72, 83, 87, 85],
-    ['now-nyg-likely', 'Isaiah Likely', '2026–', 'Would have started for twenty other teams and finally went to one of them.', 92, 64, 87, 86, 91, 83, 72],
+    ['now-nyg-johnson', 'Theo Johnson', '2024–', 'Fourth round pick with 4.57 speed at 259 pounds and a rebuilt foot.', 81, 78, 87, 68, 83, 87, 85],
+    ['now-nyg-likely', 'Isaiah Likely', '2026–', 'Would have started for twenty other teams and finally went to one of them.', 92, 64, 87, 87, 91, 83, 72],
     ['now-nyg-manhertz', 'Chris Manhertz', '2024–', 'Played college basketball and has blocked for eleven professional seasons.', 72, 97, 78, 53, 78, 80, 76],
   ],
   nyj: [
@@ -184,8 +185,8 @@ const POOLS: Record<string, Row[]> = {
     ['now-nyj-woods', 'Jelani Woods', '2026–', 'Fourth franchise for a man who has been injured in all four of his seasons.', 78, 76, 85, 66, 85, 85, 84],
   ],
   phi: [
-    ['now-phi-calcaterra', 'Grant Calcaterra', '2022–', 'Grant Calcaterra: SMU; 240 pounds, 84 speed, PHI TE5.', 83, 66, 84, 71, 80, 79, 73],
-    ['now-phi-ertz', 'Zach Ertz', '2026–', 'Zach Ertz: Stanford; 250 pounds, 87 toughness, PHI TE3.', 81, 76, 82, 69, 88, 87, 78],
+    ['now-phi-calcaterra', 'Grant Calcaterra', '2022–', 'Grant Calcaterra: SMU; 240 pounds, 84 speed, PHI TE4.', 83, 66, 84, 71, 80, 79, 73],
+    ['now-phi-ertz', 'Zach Ertz', '2026–', 'Zach Ertz: Stanford; 250 pounds, 87 toughness, PHI TE5.', 81, 76, 82, 69, 88, 87, 78],
     ['now-phi-goedert', 'Dallas Goedert', '2018–', 'Played second fiddle for six years and would start on most other rosters.', 91, 78, 86, 87, 93, 91, 81],
     ['now-phi-mundt', 'Johnny Mundt', '2026–', 'Scored the first touchdown of his career in year seven and they mobbed him.', 79, 71, 83, 66, 75, 83, 75],
     ['now-phi-stowers', 'Eli Stowers', '2026–', 'Was a quarterback at Texas A&M and is a receiving tight end at Vanderbilt.', 84, 57, 89, 68, 86, 87, 73],

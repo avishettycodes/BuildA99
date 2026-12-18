@@ -24,9 +24,9 @@ if (!process.argv.includes('--rebaseline')) {
 const sourceDirectory = process.argv.slice(2).find((arg) => arg !== '--rebaseline');
 if (!sourceDirectory) throw new Error('Pass the directory containing downloaded EA ratings HTML.');
 
-const SNAPSHOT_DATE = '2026-12-11';
+const SNAPSHOT_DATE = '2026-12-18';
 const rosterAudit: unknown[] = [];
-const previousFixture = JSON.parse(fs.readFileSync(path.resolve('scripts/fixtures/current-2026-12-05.json'), 'utf8')) as { players: CurrentRatingSource[]; estimatedPlayers: string[] };
+const previousFixture = JSON.parse(fs.readFileSync(path.resolve('scripts/fixtures/current-2026-12-11.json'), 'utf8')) as { players: CurrentRatingSource[]; estimatedPlayers: string[] };
 const previousSources = new Map(previousFixture.players.map((player) => [player.id, player]));
 const carriedForwardPlayers: string[] = [];
 const ratingIterations = new Set<string>();
@@ -175,7 +175,7 @@ for (const filename of fs.readdirSync(sourceDirectory).filter((name) => name.end
   }
 }
 
-if (ratingIterations.size !== 1 || !ratingIterations.has('Week 13 Ratings')) throw new Error(`Expected complete Week 13 ratings, got ${[...ratingIterations]}`);
+if (ratingIterations.size !== 1 || !ratingIterations.has('Week 14 Ratings')) throw new Error(`Expected complete Week 14 ratings, got ${[...ratingIterations]}`);
 
 const oldByName = new Map(CURRENT_BASE.map((player) => [normalizeName(player.name), player]));
 const usedIds = new Set<string>();
@@ -413,8 +413,8 @@ for (const position of POSITIONS) {
   const content = `import type { Player } from '../types';
 
 /**
- * 2026 Week 14 offensive rosters as of December 11. Ratings are generated from
- * EA SPORTS Madden NFL 27 Week 13 ratings, the latest official update on this date.
+ * 2026 Week 15 offensive rosters as of December 18. Ratings are generated from
+ * EA SPORTS Madden NFL 27 Week 14 ratings, the latest official update on this date.
  *
  * Row format:
  *   [id, name, years, blurb, ${ABBR[position].join(', ')}]
@@ -443,9 +443,9 @@ export const ${exportNames[position]}: Player[] = Object.entries(POOLS).flatMap(
 
 const fixture = {
   season: 2026,
-  week: 14,
+  week: 15,
   snapshotDate: SNAPSHOT_DATE,
-  ratingSource: 'EA SPORTS Madden NFL 27 Week 13 ratings (latest published as of December 11, 2026)',
+  ratingSource: 'EA SPORTS Madden NFL 27 Week 14 ratings (latest published as of December 18, 2026)',
   ratingSourceUrl: 'https://www.ea.com/games/madden-nfl/ratings',
   rosterSources: [
     'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team}/roster',
@@ -453,8 +453,8 @@ const fixture = {
   ],
   rosterSourceTimestamp: latestEspnTimestamp,
   rosterAudit,
-  eligibility: 'Offensive roster as of December 11, 2026; includes injured reserve; excludes practice squad and unsigned players',
-  ratingMethod: 'Official EA Week 13 ratings retrieved December 11; prior sourced ratings retained when absent from EA search; conservative position-and-depth estimates only when no sourced rating exists',
+  eligibility: 'Offensive roster as of December 18, 2026; includes injured reserve; excludes practice squad and unsigned players',
+  ratingMethod: 'Official EA Week 14 ratings retrieved December 18; prior sourced ratings retained when absent from EA search; conservative position-and-depth estimates only when no sourced rating exists',
   estimatedPlayers,
   carriedForwardPlayers,
   ratingIterations: [...ratingIterations],
@@ -463,7 +463,7 @@ const fixture = {
 };
 
 fs.writeFileSync(
-  path.resolve('scripts/fixtures/current-2026-12-11.json'),
+  path.resolve('scripts/fixtures/current-2026-12-18.json'),
   `${JSON.stringify(fixture, null, 2)}\n`,
 );
 

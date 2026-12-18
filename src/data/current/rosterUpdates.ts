@@ -13,11 +13,11 @@ export type RosterUpdate = {
 // Add verified individual transactions here. Injured players remain playable;
 // practice-squad, unsigned and retired players leave Current until eligible again.
 export const ROSTER_UPDATES: RosterUpdate[] = [
-  // December 11 full roster reconciliation is included in the base snapshot.
+  // December 18 full roster reconciliation is included in the base snapshot.
 ];
 
-/** The newest roster move applied on top of the December 11 base. */
-export const ROSTER_UPDATED = ROSTER_UPDATES.reduce((latest, update) => (update.date > latest ? update.date : latest), '2026-12-11');
+/** The newest roster move applied on top of the December 18 base. */
+export const ROSTER_UPDATED = ROSTER_UPDATES.reduce((latest, update) => (update.date > latest ? update.date : latest), '2026-12-18');
 
 export function applyRosterUpdates(players: Player[], updates: RosterUpdate[]): Player[] {
   const byId = new Map(players.map((player) => [player.id, player]));

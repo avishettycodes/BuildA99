@@ -1,8 +1,8 @@
 import type { Player } from '../types';
 
 /**
- * 2026 Week 14 offensive rosters as of December 11. Ratings are generated from
- * EA SPORTS Madden NFL 27 Week 13 ratings, the latest official update on this date.
+ * 2026 Week 15 offensive rosters as of December 18. Ratings are generated from
+ * EA SPORTS Madden NFL 27 Week 14 ratings, the latest official update on this date.
  *
  * Row format:
  *   [id, name, years, blurb, SPD, BRS, JKE, PWR, VIS, HND, SZE]
@@ -34,14 +34,14 @@ const POOLS: Record<string, Row[]> = {
     ['now-bal-randall', 'Adam Randall', '2026–', 'Adam Randall: Clemson; 232 pounds, 90 speed, BAL RB4.', 90, 89, 82, 75, 72, 71, 91],
   ],
   buf: [
-    ['now-buf-cook', 'James Cook III', '2022–', 'Led the league in rushing touchdowns and asked to be paid like it.', 93, 94, 97, 78, 91, 80, 70],
+    ['now-buf-cook', 'James Cook III', '2022–', 'Led the league in rushing touchdowns and asked to be paid like it.', 93, 94, 97, 78, 92, 80, 70],
     ['now-buf-rdavis', 'Ray Davis', '2024–', 'Went to four colleges, then ran for 97 yards on a Sunday night as a rookie.', 88, 88, 85, 84, 78, 81, 75],
     ['now-buf-tyjohnson', 'Ty Johnson', '2022–', 'Special teams captain who turns up with a 40 yard run twice a year.', 90, 89, 85, 73, 83, 81, 74],
   ],
   car: [
     ['now-car-brooks', 'Jonathon Brooks', '2024–', 'First back taken in his draft and both knees have gone since.', 90, 91, 88, 82, 73, 72, 78],
     ['now-car-etienne', 'Trevor Etienne', '2026–', 'Trevor Etienne: Georgia; 198 pounds, 93 acceleration, CAR RB3.', 92, 93, 82, 82, 75, 80, 70],
-    ['now-car-hubbard', 'Chuba Hubbard', '2021–', 'Signed an extension nobody outside the building believed he would get.', 91, 92, 90, 85, 94, 84, 81],
+    ['now-car-hubbard', 'Chuba Hubbard', '2021–', 'Signed an extension nobody outside the building believed he would get.', 91, 92, 91, 85, 94, 84, 81],
     ['now-car-tyus', 'Anthony Tyus III', '2026–', 'Anthony Tyus III: Ohio; 222 pounds, 91 acceleration, CAR RB4.', 86, 91, 76, 77, 70, 77, 84],
   ],
   chi: [
@@ -60,7 +60,7 @@ const POOLS: Record<string, Row[]> = {
   cle: [
     ['now-cle-judkins', 'Quinshon Judkins', '2025–', 'Ran for 1,000 yards at two different blue blood programs.', 90, 91, 86, 87, 84, 83, 83],
     ['now-cle-sampson', 'Dylan Sampson', '2025–', 'Scored 22 touchdowns at Tennessee and catches everything they throw him.', 92, 91, 87, 77, 75, 78, 67],
-    ['now-cle-rsanders', 'Raheim Sanders', '2026–', 'They call him Rocket, and at 227 pounds that is not really about the speed.', 90, 89, 83, 80, 74, 75, 85],
+    ['now-cle-rsanders', 'Raheim Sanders', '2026–', 'They call him Rocket, and at 227 pounds that is not really about the speed.', 90, 89, 83, 83, 77, 75, 85],
   ],
   dal: [
     ['now-dal-miller', 'Kendre Miller', '2026–', 'Kendre Miller: TCU; 220 pounds, 80 acceleration, DAL RB6.', 79, 80, 73, 65, 58, 65, 80],
@@ -71,14 +71,14 @@ const POOLS: Record<string, Row[]> = {
   den: [
     ['now-den-badie', 'Tyler Badie', '2023–', 'Ran for 1,600 yards at Missouri at 190 pounds and nobody drafted him high.', 89, 93, 80, 78, 74, 78, 69],
     ['now-den-coleman', 'Jonah Coleman', '2026–', 'Five foot nine and 229 pounds, which is a bowling ball with a jump cut.', 87, 90, 82, 89, 85, 81, 77],
-    ['now-den-harvey', 'RJ Harvey', '2025–', 'Was a quarterback in high school and ran a 4.4 at the combine.', 92, 94, 86, 84, 81, 84, 71],
+    ['now-den-harvey', 'RJ Harvey', '2025–', 'Was a quarterback in high school and ran a 4.4 at the combine.', 92, 94, 86, 84, 81, 86, 71],
   ],
   det: [
     ['now-det-gibbs', 'Jahmyr Gibbs', '2023–', 'They took a running back twelfth overall and he made it look obvious.', 99, 95, 98, 85, 91, 87, 71],
     ['now-det-jackson', 'Justin Jackson', '2026–', 'Justin Jackson: Northwestern; 199 pounds, 80 acceleration, DET RB6.', 79, 80, 73, 65, 58, 65, 73],
+    ['now-det-pacheco', 'Isiah Pacheco', '2026–', 'Isiah Pacheco: Rutgers; 216 pounds, 95 acceleration, DET RB3.', 93, 95, 83, 85, 75, 80, 79],
     ['now-det-saylors', 'Jacob Saylors', '2026–', 'East Tennessee State back who has made this roster three summers running.', 88, 90, 78, 78, 75, 75, 73],
     ['now-det-vaki', 'Sione Vaki', '2024–', 'Lined up at safety on Saturday and at running back the same afternoon.', 89, 91, 84, 79, 74, 78, 81],
-    ['now-det-pacheco', 'Isiah Pacheco', '2026–', 'Isiah Pacheco: Rutgers; 216 pounds, 95 acceleration, DET RB4.', 93, 95, 83, 85, 75, 80, 79],
   ],
   gb: [
     ['now-gb-cbrooks', 'Chris Brooks', '2024–', 'Six foot one and 225 pounds, and he went undrafted out of BYU.', 89, 88, 80, 79, 74, 72, 84],
@@ -87,13 +87,12 @@ const POOLS: Record<string, Row[]> = {
     ['now-gb-lloyd', 'MarShawn Lloyd', '2024–', 'Six carries in two seasons for a man they spent a third rounder on.', 90, 92, 86, 82, 77, 74, 76],
   ],
   hou: [
-    ['now-hou-demercado', 'Emari Demercado', '2026–', 'Emari Demercado: TCU; 215 pounds, 91 acceleration, HOU RB2.', 91, 91, 83, 78, 72, 75, 74],
+    ['now-hou-demercado', 'Emari Demercado', '2026–', 'Emari Demercado: TCU; 215 pounds, 91 acceleration, HOU RB2.', 91, 91, 83, 77, 72, 75, 74],
     ['now-hou-marks', 'Woody Marks', '2025–', 'Caught 261 passes in college, which is a receiver number.', 88, 88, 87, 80, 86, 84, 76],
     ['now-hou-bbrooks', 'British Brooks', '2024–', 'A college tailback who earned an NFL job by turning himself into a fullback.', 83, 84, 77, 70, 62, 71, 80],
     ['now-hou-montgomery', 'David Montgomery', '2026–', 'Arrived at 29 to fall forward on every carry, which is the whole job.', 87, 88, 84, 89, 88, 86, 83],
   ],
   ind: [
-    ['now-ind-booth', 'Davon Booth', '2026–', 'Davon Booth: Mississippi State; 192 pounds, 80 acceleration, IND RB6.', 79, 80, 73, 65, 58, 65, 68],
     ['now-ind-giddens', 'DJ Giddens', '2025–', 'Second best back in the state of Kansas and they took him anyway.', 91, 92, 79, 82, 76, 69, 79],
     ['now-ind-mcgowan', 'Seth McGowan', '2026–', 'Left Oklahoma under a cloud, went to Cincinnati, and ran his way back.', 89, 90, 83, 79, 80, 69, 84],
     ['now-ind-jtaylor', 'Jonathan Taylor', '2020–', 'Ran for 1,811 yards in a season and does it again whenever he is healthy.', 94, 93, 89, 97, 99, 81, 82],
@@ -106,7 +105,7 @@ const POOLS: Record<string, Row[]> = {
     ['now-jax-tuten', 'Bhayshul Tuten', '2025–', 'Ran a 4.32 at 206 pounds, which is not supposed to be possible.', 95, 99, 88, 83, 82, 80, 73],
   ],
   kc: [
-    ['now-kc-ejohnson', 'Emmett Johnson', '2026–', 'Was the whole of Nebraska for a season and is the third man here.', 89, 90, 87, 84, 85, 83, 75],
+    ['now-kc-ejohnson', 'Emmett Johnson', '2026–', 'Was the whole of Nebraska for a season and is the third man here.', 89, 90, 87, 85, 84, 83, 75],
     ['now-kc-ott', 'Jaydn Ott', '2026–', 'Jaydn Ott: Oklahoma; 208 pounds, 93 acceleration, KC RB3.', 90, 93, 83, 76, 69, 78, 77],
     ['now-kc-kwalker', 'Kenneth Walker III', '2026–', 'Traded for a third rounder to give the best offense in football a runner.', 93, 93, 90, 97, 95, 75, 77],
     ['now-kc-bsmith', 'Brashard Smith', '2025–', 'Was a receiver at Miami and a running back at SMU, and got drafted as one.', 93, 93, 85, 69, 76, 78, 69],
@@ -118,14 +117,13 @@ const POOLS: Record<string, Row[]> = {
     ['now-lv-mwashington', 'Mike Washington Jr.', '2026–', 'Fourth round rookie who arrived to take the carries nobody wants.', 94, 93, 80, 82, 78, 72, 85],
   ],
   lac: [
+    ['now-nyg-desrosiers', 'Greg Desrosiers Jr.', '2026–', 'Greg Desrosiers Jr.: Memphis; 200 pounds, 82 acceleration, LAC RB4.', 81, 82, 75, 68, 60, 68, 72],
     ['now-lac-hampton', 'Omarion Hampton', '2025–', 'Two hundred and twenty pounds with a 4.46, taken 22nd overall.', 90, 93, 83, 91, 85, 84, 83],
-    ['now-lac-johnson', 'Amar Johnson', '2026–', 'Amar Johnson: South Dakota State; 205 pounds, 80 acceleration, LAC RB6.', 79, 80, 73, 65, 58, 65, 72],
-    ['now-cle-mclaughlin', 'Jaleel McLaughlin', '2026–', 'Jaleel McLaughlin: Youngstown St.; 187 pounds, 92 acceleration, LAC RB4.', 92, 92, 82, 71, 77, 80, 61],
     ['now-lac-kmitchell', 'Keaton Mitchell', '2026–', 'The knee held up, and he still runs like nobody has told him about it.', 94, 95, 85, 63, 78, 81, 61],
     ['now-lac-vidal', 'Kimani Vidal', '2024–', 'Ran for 1,661 yards at Troy and went in the sixth round for being short.', 90, 90, 86, 79, 82, 77, 73],
   ],
   lar: [
-    ['now-lar-corum', 'Blake Corum', '2024–', 'Won a national title at Michigan and waits his turn without complaining.', 93, 91, 89, 85, 85, 74, 70],
+    ['now-lar-corum', 'Blake Corum', '2024–', 'Won a national title at Michigan and waits his turn without complaining.', 93, 91, 89, 85, 86, 74, 70],
     ['now-lar-rivers', 'Ronnie Rivers', '2022–', 'His father played here too, and neither of them ever got many carries.', 87, 91, 85, 62, 74, 78, 68],
     ['now-lar-kyren', 'Kyren Williams', '2022–', 'Went in the fifth round and has led the league in carries since.', 88, 90, 86, 97, 89, 83, 75],
     ['now-lar-connors', 'Dean Connors', '2026–', 'Dean Connors: Houston; 206 pounds, 91 acceleration, LAR RB4.', 91, 91, 84, 71, 67, 80, 76],
@@ -133,7 +131,6 @@ const POOLS: Record<string, Row[]> = {
   mia: [
     ['now-was-kallen', 'Kaytron Allen', '2026–', 'Kaytron Allen: Penn State; 216 pounds, 91 acceleration, MIA RB3.', 89, 91, 79, 85, 74, 74, 81],
     ['now-mia-gordon', 'Ollie Gordon II', '2025–', 'Won the Doak Walker as a sophomore and slid to the sixth round.', 86, 88, 83, 87, 82, 78, 86],
-    ['now-mia-carloswashington', 'Carlos Washington Jr.', '2026–', 'Carlos Washington Jr.: SE Louisiana; 210 pounds, 80 acceleration, MIA RB6.', 79, 80, 73, 65, 58, 65, 75],
     ['now-mia-jwright', 'Jaylen Wright', '2024–', 'Ran a 4.38 at Tennessee and has 100 career carries to show for it.', 93, 93, 86, 82, 72, 74, 78],
     ['now-mia-achane', 'De\'Von Achane', '2023–', 'The fastest man in the sport, and he is listed at 188 pounds.', 99, 99, 90, 77, 80, 89, 66],
   ],
@@ -151,15 +148,14 @@ const POOLS: Record<string, Row[]> = {
     ['now-ne-montgomery', 'Myles Montgomery', '2026–', 'Myles Montgomery: UCF; 205 pounds, 80 acceleration, NE RB5.', 79, 80, 73, 65, 58, 65, 73],
   ],
   no: [
-    ['now-no-donaldson', 'CJ Donaldson', '2026–', 'An Ohio State back carrying 236 pounds into the Saints backfield.', 87, 89, 77, 79, 74, 78, 91],
     ['now-no-estime', 'Audric Estime', '2026–', 'Audric Estime: Notre Dame; 227 pounds, 90 acceleration, NO RB2.', 87, 90, 82, 82, 79, 75, 83],
     ['now-no-etienne', 'Travis Etienne Jr.', '2026–', 'Went home to Louisiana and got the ball twenty times a week again.', 92, 93, 88, 82, 84, 80, 77],
     ['now-no-kamara', 'Alvin Kamara', '2017–', 'Scored six touchdowns in one afternoon and has never dropped anything since.', 87, 91, 86, 87, 82, 89, 78],
     ['now-no-white', 'Zamir White', '2026–', 'Zamir White: Georgia; 227 pounds, 80 acceleration, NO RB6.', 79, 80, 73, 65, 58, 65, 82],
     ['now-no-chandler', 'Ty Chandler', '2026–', 'Ty Chandler: North Carolina; 204 pounds, 95 acceleration, NO RB5.', 92, 95, 79, 76, 78, 75, 74],
+    ['now-no-donaldson', 'CJ Donaldson', '2026–', 'An Ohio State back carrying 236 pounds into the Saints backfield.', 87, 89, 77, 79, 74, 78, 91],
   ],
   nyg: [
-    ['now-nyg-desrosiers', 'Greg Desrosiers Jr.', '2026–', 'Greg Desrosiers Jr.: Memphis; 200 pounds, 84 acceleration, NYG RB3.', 83, 84, 77, 70, 62, 71, 73],
     ['now-nyg-mafah', 'Phil Mafah', '2026–', 'Phil Mafah: Clemson; 232 pounds, 80 acceleration, NYG RB6.', 79, 80, 73, 65, 58, 65, 85],
     ['now-nyg-skattebo', 'Cam Skattebo', '2025–', 'Broke 100 tackles in a college season and dares people to hit him.', 85, 90, 85, 96, 84, 81, 80],
     ['now-nyg-tracy', 'Tyrone Tracy Jr.', '2024–', 'Played receiver at Iowa, moved to running back at Purdue, and it worked.', 90, 91, 88, 78, 80, 75, 81],
@@ -173,25 +169,25 @@ const POOLS: Record<string, Row[]> = {
   ],
   phi: [
     ['now-phi-saquon', 'Saquon Barkley', '2024–', 'Ran backwards over a defender on television and then ran for 2,000 yards.', 95, 94, 99, 90, 86, 86, 86],
+    ['now-phi-bigsby', 'Tank Bigsby', '2025–', 'Traded for a pair of picks to be the thunder nobody else wanted.', 92, 92, 85, 85, 81, 68, 81],
     ['now-phi-dillon', 'AJ Dillon', '2026–', 'AJ Dillon: Boston College; 247 pounds, 80 acceleration, PHI RB6.', 79, 80, 73, 65, 58, 65, 89],
     ['now-phi-shipley', 'Will Shipley', '2024–', 'Clemson back who returns kicks and waits behind the best in the league.', 91, 91, 86, 77, 78, 71, 77],
-    ['now-phi-bigsby', 'Tank Bigsby', '2025–', 'Traded for a pair of picks to be the thunder nobody else wanted.', 92, 92, 85, 85, 81, 68, 81],
   ],
   pit: [
-    ['now-pit-dowdle', 'Rico Dowdle', '2026–', 'Ran for a thousand yards last season and nobody offered him much for it.', 89, 90, 89, 85, 82, 77, 81],
+    ['now-pit-dowdle', 'Rico Dowdle', '2026–', 'Ran for a thousand yards last season and nobody offered him much for it.', 89, 90, 89, 85, 81, 77, 81],
     ['now-pit-heidenreich', 'Eli Heidenreich', '2026–', 'Played receiver at Navy and would have owed the service five years.', 91, 93, 85, 72, 65, 84, 75],
-    ['now-pit-homer', 'Travis Homer', '2026–', 'Travis Homer: Miami; 202 pounds, 92 acceleration, PIT RB4.', 90, 92, 82, 71, 75, 78, 71],
     ['now-pit-nichols', 'Lew Nichols', '2026–', 'Lew Nichols: Central Michigan; 220 pounds, 92 acceleration, PIT RB3.', 85, 92, 78, 78, 73, 71, 78],
     ['now-pit-warren', 'Jaylen Warren', '2022–', 'Went undrafted, and he blocks 260 pound linebackers at 5 foot 8.', 90, 94, 88, 85, 90, 84, 74],
+    ['now-pit-homer', 'Travis Homer', '2026–', 'Travis Homer: Miami; 202 pounds, 92 acceleration, PIT RB5.', 90, 92, 82, 71, 75, 78, 71],
   ],
   sf: [
-    ['now-sf-black', 'Kaelon Black', '2026–', 'Split carries at Illinois for four years and never once complained.', 91, 93, 82, 85, 81, 71, 76],
+    ['now-sf-black', 'Kaelon Black', '2026–', 'Split carries at Illinois for four years and never once complained.', 91, 93, 82, 86, 82, 71, 76],
     ['now-sf-james', 'Jordan James', '2026–', 'Oregon back who waited a year and then took the job in September.', 89, 92, 86, 78, 69, 68, 75],
     ['now-sf-cmc', 'Christian McCaffrey', '2022–', 'The best receiver on the team is the running back, and it is not close.', 90, 92, 95, 84, 99, 99, 76],
     ['now-sf-guerendo', 'Isaac Guerendo', '2024–', 'Isaac Guerendo: Louisville; 221 pounds, 92 acceleration, SF RB4.', 92, 92, 83, 77, 77, 77, 82],
   ],
   sea: [
-    ['now-sea-charbonnet', 'Zach Charbonnet', '2023–', 'Zach Charbonnet: UCLA; 220 pounds, 93 trucking, SEA RB1.', 88, 89, 83, 91, 84, 84, 85],
+    ['now-sea-charbonnet', 'Zach Charbonnet', '2023–', 'Zach Charbonnet: UCLA; 220 pounds, 93 trucking, SEA RB1.', 88, 89, 83, 91, 85, 84, 85],
     ['now-sea-jones', 'Velus Jones Jr.', '2026–', 'Velus Jones Jr.: Tennessee; 200 pounds, 95 acceleration, SEA RB3.', 94, 95, 78, 63, 71, 92, 74],
     ['now-sea-ewilson', 'Emanuel Wilson', '2026–', 'Fort Valley State is not a place scouts visit and he keeps making rosters.', 90, 93, 84, 84, 83, 77, 82],
     ['now-sea-holani', 'George Holani', '2024–', 'Boise State all time great who went undrafted and made the roster anyway.', 89, 92, 79, 76, 79, 78, 75],
@@ -212,7 +208,7 @@ const POOLS: Record<string, Row[]> = {
     ['now-ten-spears', 'Tyjae Spears', '2023–', 'Plays without an ACL in one knee and jukes people out of the stadium.', 88, 91, 87, 78, 77, 86, 72],
   ],
   was: [
-    ['now-was-croskey', 'Jacory Croskey-Merritt', '2025–', 'Played one college game in his final year and went in the seventh round.', 92, 95, 85, 80, 84, 68, 75],
+    ['now-was-croskey', 'Jacory Croskey-Merritt', '2025–', 'Played one college game in his final year and went in the seventh round.', 92, 95, 85, 80, 85, 68, 75],
     ['now-was-ekeler', 'Austin Ekeler', '2026–', 'Austin Ekeler: Western Colorado; 200 pounds, 91 acceleration, WAS RB2.', 89, 91, 87, 82, 78, 90, 74],
     ['now-sea-henry', 'Robert Henry Jr.', '2026–', 'Robert Henry Jr.: UTSA; 199 pounds, 90 acceleration, WAS RB4.', 88, 90, 83, 73, 72, 80, 70],
     ['now-was-rwhite', 'Rachaad White', '2026–', 'Caught 64 passes in a season once and arrived to do it here.', 89, 91, 86, 82, 82, 89, 81],
